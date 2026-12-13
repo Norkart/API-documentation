@@ -7,6 +7,14 @@ Welcome to the Norkart API documentation. This repository contains developer doc
 ### Code Examples and Tutorials
 Explore our [code examples and tutorials](<code and tutorials/README.md>) to see practical implementations and learn how to use our APIs effectively.
 
+### Kartdata (api.kartdata.norkart.no)
+APIs bought self-service through [Kartdata](https://kartdata.norkart.no), all on one base URL, `https://api.kartdata.norkart.no`. Documentation in Norwegian:
+
+* [Kartdata: overview, API key and troubleshooting](Kartdata/README.md)
+* [API Vektor basiskart](Kartdata/vektor-basiskart.md)
+* [Flyfoto API](Kartdata/flyfoto.md)
+* [3D-kart API](Kartdata/3d-kart.md)
+
 ### API Documentation
 We provide detailed documentation for the following APIs:
 
@@ -25,7 +33,7 @@ We offer two types of map services:
 - [Web Map Services (WMS)](Articles/WMS/README.md)
 
 ## Authentication / API Key
-Authentication is consistent across all services. Include your API key as a URL parameter in your requests. For example:
+Authentication is consistent across all services. Kartdata uses the same `api_key` parameter, see [Kartdata](Kartdata/README.md#api-nøkkel). Include your API key as a URL parameter in your requests. For example:
 ```bash
 https://fritekstsok.api.norkart.no/suggest/matrikkel/adresse?Query=Oslovei&api_key={{YOUR_API_KEY}}
 ```
