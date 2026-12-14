@@ -7,8 +7,8 @@ Welcome to the Norkart API documentation. This repository contains developer doc
 ### Code Examples and Tutorials
 Explore our [code examples and tutorials](<code and tutorials/README.md>) to see practical implementations and learn how to use our APIs effectively.
 
-### Kartdata (api.kartdata.norkart.no)
-APIs bought self-service through [Kartdata](https://kartdata.norkart.no), all on one base URL, `https://api.kartdata.norkart.no`. Documentation in Norwegian:
+### Kartdata (kartdata.api.norkart.no)
+APIs bought self-service through [Kartdata](https://kartdata.norkart.no), all on one base URL, `https://kartdata.api.norkart.no`. Documentation in Norwegian:
 
 * [Kartdata: overview, API key and troubleshooting](Kartdata/README.md)
 * [API Vektor basiskart](Kartdata/vektor-basiskart.md)

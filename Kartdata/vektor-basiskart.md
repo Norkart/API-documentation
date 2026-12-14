@@ -7,7 +7,7 @@ Felles informasjon om API-nøkkel, forbruk og feilkoder står i [Kartdata-oversi
 ## Adresse
 
 ```
-https://api.kartdata.norkart.no/vektor-basiskart/{stil}/style.json?api_key={DIN_API_NØKKEL}
+https://kartdata.api.norkart.no/vektor-basiskart/{stil}/style.json?api_key={DIN_API_NØKKEL}
 ```
 
 ## Kartstiler
@@ -40,7 +40,7 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&ur
 maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
 // Kartet tegnes i <div id="map"></div>, som må ha en høyde, for eksempel 500px.
-const norkart = 'https://api.kartdata.norkart.no/';
+const norkart = 'https://kartdata.api.norkart.no/';
 
 // API-nøkkelen fra env-filen. Med Vite må navnet starte med VITE_ for å nå nettleseren.
 const apiKey = import.meta.env.VITE_NORKART_VEKTOR_API_KEY;

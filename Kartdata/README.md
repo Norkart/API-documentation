@@ -1,20 +1,20 @@
-# Norkart Kartdata: API-er på api.kartdata.norkart.no
+# Norkart Kartdata: API-er på kartdata.api.norkart.no
 
 [Kartdata](https://kartdata.norkart.no) er Norkarts selvbetjente løsning for kart-API-er. Du registrerer virksomheten, kjøper credits og henter en API-nøkkel per tjeneste. Alle tjenestene nås på én adresse:
 
 ```
-https://api.kartdata.norkart.no
+https://kartdata.api.norkart.no
 ```
 
 ## Tjenester
 
 | Tjeneste | Base-URL | Eksempel på inngang | Format | Dokumentasjon |
 | --- | --- | --- | --- | --- |
-| API Vektor basiskart | `https://api.kartdata.norkart.no/vektor-basiskart/` | `…/vektor-basiskart/standard/style.json` | Kartstil (style.json) med vektorfliser | [vektor-basiskart.md](vektor-basiskart.md) |
-| Flyfoto API | `https://api.kartdata.norkart.no/flyfoto/` | `…/flyfoto/ortofoto/style.json` | Kartstil (style.json) med rasterfliser | [flyfoto.md](flyfoto.md) |
-| 3D-kart API: bygg | `https://api.kartdata.norkart.no/3d-kart/3d-tiles/` | `…/3d-kart/3d-tiles/tileserver.fcgi/tileset.json` | 3D Tiles | [3d-kart.md](3d-kart.md) |
-| 3D-kart API: trær | `https://api.kartdata.norkart.no/3d-kart/3d-tiles/` | `…/3d-kart/3d-tiles/tileserver_skog.fcgi/tileset.json` | 3D Tiles | [3d-kart.md](3d-kart.md) |
-| 3D-kart API: terreng | `https://api.kartdata.norkart.no/3d-kart/terreng/` | `…/3d-kart/terreng/layer.json` | Cesium quantized mesh | [3d-kart.md](3d-kart.md) |
+| API Vektor basiskart | `https://kartdata.api.norkart.no/vektor-basiskart/` | `…/vektor-basiskart/standard/style.json` | Kartstil (style.json) med vektorfliser | [vektor-basiskart.md](vektor-basiskart.md) |
+| Flyfoto API | `https://kartdata.api.norkart.no/flyfoto/` | `…/flyfoto/ortofoto/style.json` | Kartstil (style.json) med rasterfliser | [flyfoto.md](flyfoto.md) |
+| 3D-kart API: bygg | `https://kartdata.api.norkart.no/3d-kart/3d-tiles/` | `…/3d-kart/3d-tiles/tileserver.fcgi/tileset.json` | 3D Tiles | [3d-kart.md](3d-kart.md) |
+| 3D-kart API: trær | `https://kartdata.api.norkart.no/3d-kart/3d-tiles/` | `…/3d-kart/3d-tiles/tileserver_skog.fcgi/tileset.json` | 3D Tiles | [3d-kart.md](3d-kart.md) |
+| 3D-kart API: terreng | `https://kartdata.api.norkart.no/3d-kart/terreng/` | `…/3d-kart/terreng/layer.json` | Cesium quantized mesh | [3d-kart.md](3d-kart.md) |
 
 Tjenestene svarer bare på `GET`.
 
@@ -27,23 +27,23 @@ Tjenestene svarer bare på `GET`.
 
 ```bash
 curl -s -o /dev/null -w "%{http_code}\n" \
-  "https://api.kartdata.norkart.no/vektor-basiskart/standard/style.json?api_key=$NORKART_VEKTOR_API_KEY"
+  "https://kartdata.api.norkart.no/vektor-basiskart/standard/style.json?api_key=$NORKART_VEKTOR_API_KEY"
 ```
 
 Bytt ut adressen med inngangen til tjenesten du har kjøpt (se tabellen over).
 
 ## API-nøkkel
 
-Send nøkkelen som query-parameteren `api_key` på **alle** kall til `https://api.kartdata.norkart.no/`:
+Send nøkkelen som query-parameteren `api_key` på **alle** kall til `https://kartdata.api.norkart.no/`:
 
 ```
-https://api.kartdata.norkart.no/flyfoto/ortofoto/style.json?api_key={DIN_API_NØKKEL}
+https://kartdata.api.norkart.no/flyfoto/ortofoto/style.json?api_key={DIN_API_NØKKEL}
 ```
 
 Det gjelder ikke bare inngangen (`style.json`, `tileset.json`, `layer.json`). Kartbiblioteket henter selv fliser, sprites, fonter og 3D-filer ut fra lenkene i svaret, og nøkkelen må med på hvert av disse kallene. Kodeeksemplene for hver tjeneste viser hvordan du gjør det i MapLibre GL JS og CesiumJS.
 
 - **Bruk query-parameter fra nettleseren, ikke header.** En header gir et CORS-preflight-kall per fil, og på 3D-kart blir preflight-kallet avvist. Fra en server (uten CORS) kan du også sende nøkkelen i headeren `x-waapi-token`.
-- **Send nøkkelen bare til `api.kartdata.norkart.no`.** Enkelte kartstiler henter fonter fra andre verter, og nøkkelen skal ikke følge med dit. Sjekk at URL-en starter med `https://api.kartdata.norkart.no/` før du legger på nøkkelen.
+- **Send nøkkelen bare til `kartdata.api.norkart.no`.** Enkelte kartstiler henter fonter fra andre verter, og nøkkelen skal ikke følge med dit. Sjekk at URL-en starter med `https://kartdata.api.norkart.no/` før du legger på nøkkelen.
 - **Hold nøkkelen utenfor koden.** Les den fra en miljøvariabel og legg env-filen i `.gitignore`. Med Vite må variabelen starte med `VITE_` for å nå nettleseren, for eksempel `VITE_NORKART_VEKTOR_API_KEY`.
 - **Nøkkelen er synlig i en nettleserapp.** Alle kall med nøkkelen telles på virksomheten deres. Hvis nøkkelen har lekket, kontakt oss så får dere en ny.
 
@@ -56,7 +56,7 @@ Hvert kall med nøkkelen telles, også flisene og filene kartbiblioteket henter 
 | Status | Betyr | Tiltak |
 | --- | --- | --- |
 | `401` på Vektor basiskart eller Flyfoto | Nøkkelen mangler eller er feil. | Sjekk at `api_key` er med og at nøkkelen er riktig. |
-| `401` bare på fliser, sprites eller fonter | Nøkkelen er lagt på inngangen, men ikke på kallene biblioteket gjør selv. | Legg nøkkelen på alle URL-er til `api.kartdata.norkart.no` (`transformRequest` i MapLibre, `Cesium.Resource` i Cesium). |
+| `401` bare på fliser, sprites eller fonter | Nøkkelen er lagt på inngangen, men ikke på kallene biblioteket gjør selv. | Legg nøkkelen på alle URL-er til `kartdata.api.norkart.no` (`transformRequest` i MapLibre, `Cesium.Resource` i Cesium). |
 | `403` på 3D-kart | Nøkkelen mangler, er feil eller gjelder en annen tjeneste. | Bruk nøkkelen for 3D-kart, og send den som `api_key`. |
 | `403` på `style.json` | Kartstilen finnes ikke, eller den er ikke med i tjenesten du har kjøpt. | Se hvilke stiler tjenesten gir i dokumentasjonen for tjenesten. |
 | `404` | Adressen finnes ikke, eller stilnavnet har store bokstaver. | Sjekk stien mot tabellen over. Stilnavn skrives med små bokstaver. |
@@ -68,7 +68,7 @@ Alle svar har headeren `X-Correlation-ID`. Ta den med når du kontakter oss om e
 
 Ber du en KI-assistent (Claude, Copilot, Cursor o.l.) legge inn kartet, gi den disse reglene sammen med adressen til tjenesten:
 
-- Send API-nøkkelen som query-parameteren `api_key` på alle kall til `https://api.kartdata.norkart.no/`, også kallene kartbiblioteket gjør selv (fliser, sprites, fonter). Ikke send den i en header.
+- Send API-nøkkelen som query-parameteren `api_key` på alle kall til `https://kartdata.api.norkart.no/`, også kallene kartbiblioteket gjør selv (fliser, sprites, fonter). Ikke send den i en header.
 - Les nøkkelen fra en miljøvariabel, ikke skriv den i koden, og sørg for at env-filen står i `.gitignore`.
 - Med MapLibre GL 6 og Vite: MapLibre GL 6 har ingen default-eksport, og med Vite finner den ikke workeren sin selv. Importer workeren med `maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url` og gi den til `maplibregl.setWorkerUrl`, ellers laster ikke kartet.
 - På 3D-kart: kallene til `/flyfoto/` (flyfoto som tekstur) får nøkkelen til Flyfoto API, og den nøkkelen skal bare dit. Alle andre kall får 3D-nøkkelen.

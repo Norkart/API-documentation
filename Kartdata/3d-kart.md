@@ -8,10 +8,10 @@ Felles informasjon om API-nøkkel, forbruk og feilkoder står i [Kartdata-oversi
 
 | Innhold | Format | Adresse |
 | --- | --- | --- |
-| Terreng | Cesium quantized mesh | `https://api.kartdata.norkart.no/3d-kart/terreng/layer.json` |
-| Bygg | 3D Tiles | `https://api.kartdata.norkart.no/3d-kart/3d-tiles/tileserver.fcgi/tileset.json` |
-| Trær | 3D Tiles | `https://api.kartdata.norkart.no/3d-kart/3d-tiles/tileserver_skog.fcgi/tileset.json` |
-| Flyfoto som tekstur (krever Flyfoto API) | Kartstil (style.json) med rasterfliser | `https://api.kartdata.norkart.no/flyfoto/ortofoto/style.json` |
+| Terreng | Cesium quantized mesh | `https://kartdata.api.norkart.no/3d-kart/terreng/layer.json` |
+| Bygg | 3D Tiles | `https://kartdata.api.norkart.no/3d-kart/3d-tiles/tileserver.fcgi/tileset.json` |
+| Trær | 3D Tiles | `https://kartdata.api.norkart.no/3d-kart/3d-tiles/tileserver_skog.fcgi/tileset.json` |
+| Flyfoto som tekstur (krever Flyfoto API) | Kartstil (style.json) med rasterfliser | `https://kartdata.api.norkart.no/flyfoto/ortofoto/style.json` |
 
 Legg `?api_key={DIN_API_NØKKEL}` på alle kall. Kallene til `/flyfoto/` får nøkkelen til Flyfoto API, og den nøkkelen skal bare dit. Alle andre kall får 3D-nøkkelen. I CesiumJS gir du terrenget mappen (`…/3d-kart/terreng/`), så henter Cesium `layer.json` selv.
 
@@ -30,7 +30,7 @@ import 'cesium/Build/Cesium/Widgets/widgets.css';
 // Cesium trenger de statiske filene sine (Workers, Assets, ThirdParty og Widgets fra cesium/Build/Cesium) servert
 // fra appen, og window.CESIUM_BASE_URL satt til adressen de ligger på, før Cesium lastes.
 // Kartet tegnes i <div id="map"></div>, som må ha en høyde, for eksempel 500px.
-const norkart = 'https://api.kartdata.norkart.no/';
+const norkart = 'https://kartdata.api.norkart.no/';
 // API-nøkkelen fra env-filen. Med Vite må navnet starte med VITE_ for å nå nettleseren.
 const apiKey = import.meta.env.VITE_NORKART_3D_API_KEY;
 
@@ -81,7 +81,7 @@ viewer.camera.setView({destination: Cesium.Cartesian3.fromDegrees(10.75, 59.91, 
 ## Verdt å vite
 
 - **Send nøkkelen som `api_key`, aldri som header.** På 3D-kart avvises CORS-preflight-kallet som en header utløser, så kartet laster ikke i nettleseren.
-- **Teksturene til trærne** hentes fra `https://api.kartdata.norkart.no/3d-tiles/models/…`, utenfor `/3d-kart/`. Cesium legger nøkkelen på disse kallene selv når du bruker `Cesium.Resource` som i eksempelet. Har appen en Content Security Policy eller en liste over tillatte adresser, må denne stien være med.
+- **Teksturene til trærne** hentes fra `https://kartdata.api.norkart.no/3d-tiles/models/…`, utenfor `/3d-kart/`. Cesium legger nøkkelen på disse kallene selv når du bruker `Cesium.Resource` som i eksempelet. Har appen en Content Security Policy eller en liste over tillatte adresser, må denne stien være med.
 - **Flyfoto som tekstur** er Flyfoto API, med sin egen nøkkel. Eksempelet legger teksturen på bare når det finnes en Flyfoto-nøkkel, og viser ellers terrenget uten tekstur.
 
 ## Feilsøking
