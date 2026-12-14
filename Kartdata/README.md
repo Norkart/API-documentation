@@ -70,6 +70,8 @@ Ber du en KI-assistent (Claude, Copilot, Cursor o.l.) legge inn kartet, gi den d
 
 - Send API-nøkkelen som query-parameteren `api_key` på alle kall til `https://api.kartdata.norkart.no/`, også kallene kartbiblioteket gjør selv (fliser, sprites, fonter). Ikke send den i en header.
 - Les nøkkelen fra en miljøvariabel, ikke skriv den i koden, og sørg for at env-filen står i `.gitignore`.
+- Med MapLibre GL 6 og Vite: MapLibre GL 6 har ingen default-eksport, og med Vite finner den ikke workeren sin selv. Importer workeren med `maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url` og gi den til `maplibregl.setWorkerUrl`, ellers laster ikke kartet.
+- På 3D-kart: kallene til `/flyfoto/` (flyfoto som tekstur) får nøkkelen til Flyfoto API, og den nøkkelen skal bare dit. Alle andre kall får 3D-nøkkelen.
 
 ## Kontakt
 
