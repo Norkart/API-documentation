@@ -28,8 +28,12 @@ npm install maplibre-gl
 ```
 
 ```javascript
-import maplibregl from 'maplibre-gl';
+import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+
+// Med Vite finner ikke MapLibre workeren sin selv, så pek på den.
+maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
 // Kartet tegnes i <div id="map"></div>, som må ha en høyde, for eksempel 500px.
 const norkart = 'https://api.kartdata.norkart.no/';
@@ -53,6 +57,8 @@ new maplibregl.Map({
   transformRequest: (url) => ({url: url.startsWith(norkart) ? withApiKey(url) : url}),
 });
 ```
+
+Eksempelet bruker Vite. `?worker&url` er Vite sin måte å hente adressen til MapLibre-workeren på. Med et annet byggverktøy gir du `setWorkerUrl` adressen til `maplibre-gl/dist/maplibre-gl-worker.mjs` slik byggverktøyet gjør det.
 
 Sjekken på `norkart` er viktig her: `ortofoto`-stilen henter fonter fra en annen vert, og nøkkelen skal ikke sendes dit.
 
