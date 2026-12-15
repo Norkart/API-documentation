@@ -27,6 +27,7 @@ Regler:
 - Send API-nøkkelen som query-parameteren api_key på alle kall til https://kartdata.api.norkart.no/, også kallene kartbiblioteket gjør selv (fliser, sprites, fonter og lignende). Bruk transformRequest i MapLibre til det. Ikke send nøkkelen til andre verter, og ikke send den i en header: fra nettleseren gir det et CORS-preflight-kall per fil, og det slipper ikke gjennom.
 - MapLibre GL 6 har ingen default-eksport: importer med import * as maplibregl from 'maplibre-gl'. Med Vite finner MapLibre ikke workeren sin selv: importer den med 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url' og gi den til maplibregl.setWorkerUrl.
 - Kartstilene har ingen startposisjon. Sett center: [15, 65] og zoom: 3.5.
+- Vis kildehenvisningen «© 2026 Norkart AS, Geovekst og kommunene, Oslo Kommune PBE, OpenStreetMap» synlig i kartet hele tiden. I MapLibre: attributionControl: {customAttribution: ...}. Ikke slå den av eller skjul den.
 - Les API-nøkkelen fra miljøvariabelen VITE_NORKART_VEKTOR_API_KEY. Ikke spør meg om den, og ikke skriv den i koden.
 - Legg variabelen i .env, sørg for at .env står i .gitignore, og si hvilken fil jeg skal lime nøkkelen inn i.
 
@@ -44,6 +45,7 @@ Adresser:
 Regler:
 - Send API-nøkkelen som query-parameteren api_key på alle kall til https://kartdata.api.norkart.no/, også kallene kartbiblioteket gjør selv (fliser, sprites, fonter og lignende). Ikke send nøkkelen til andre verter, og ikke send den i en header: fra nettleseren gir det et CORS-preflight-kall per fil, og det slipper ikke gjennom.
 - Bruker du MapLibre GL 6: importer med import * as maplibregl from 'maplibre-gl' (ingen default-eksport). Med Vite: importer workeren med 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url' og gi den til maplibregl.setWorkerUrl.
+- Vis kildehenvisningen «© 2026 Norkart AS, Geovekst og kommunene, Oslo Kommune PBE, OpenStreetMap» synlig i kartet hele tiden. I MapLibre: attributionControl: {customAttribution: ...}. Ikke slå den av eller skjul den.
 - Les API-nøkkelen fra miljøvariabelen NORKART_VEKTOR_API_KEY, med det prefikset byggverktøyet krever for at den skal nå nettleseren (VITE_NORKART_VEKTOR_API_KEY med Vite). Ikke spør meg om den, og ikke skriv den i koden.
 - Legg til variabelen i env-filen prosjektet bruker (lag .env hvis ingen finnes, og la resten av filen være). Sørg for at filen står i .gitignore, og si hvilken fil jeg skal lime nøkkelen inn i.
 
@@ -62,6 +64,7 @@ Adresser:
 Regler:
 - Send API-nøkkelen som query-parameteren api_key på alle kall til https://kartdata.api.norkart.no/, også kallene kartbiblioteket gjør selv (fliser, sprites, fonter og lignende). Ikke send nøkkelen til andre verter: kartstilen henter fonter fra en annen vert. Ikke send den i en header: fra nettleseren gir det et CORS-preflight-kall per fil, og det slipper ikke gjennom.
 - Bruker du MapLibre GL 6: importer med import * as maplibregl from 'maplibre-gl' (ingen default-eksport). Med Vite: importer workeren med 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url' og gi den til maplibregl.setWorkerUrl.
+- Vis kildehenvisningen «© 2026 Norkart AS, Geovekst og kommunene, Oslo Kommune PBE, OpenStreetMap» synlig i kartet hele tiden. I MapLibre: attributionControl: {customAttribution: ...}. Ikke slå den av eller skjul den.
 - Les API-nøkkelen fra miljøvariabelen NORKART_FLYFOTO_API_KEY, med det prefikset byggverktøyet krever for at den skal nå nettleseren (VITE_NORKART_FLYFOTO_API_KEY med Vite). Ikke spør meg om den, og ikke skriv den i koden.
 - Legg til variabelen i env-filen prosjektet bruker (lag .env hvis ingen finnes, og la resten av filen være). Sørg for at filen står i .gitignore, og si hvilken fil jeg skal lime nøkkelen inn i.
 
@@ -86,6 +89,8 @@ Adresser:
 Regler:
 - Send 3D-nøkkelen som query-parameteren api_key på alle kall til https://kartdata.api.norkart.no/, unntatt kallene til https://kartdata.api.norkart.no/flyfoto/, som får Flyfoto-nøkkelen i stedet (og den nøkkelen bare dit). Det gjelder også kallene biblioteket gjør selv. I CesiumJS: bruk Cesium.Resource med queryParameters, så følger nøkkelen med på alle url-er Cesium lager. Ikke send nøklene i en header: fra nettleseren gir det et CORS-preflight-kall per fil, og det slipper ikke gjennom.
 - CesiumJS trenger de statiske filene sine (Workers, Assets, ThirdParty og Widgets fra cesium/Build/Cesium) servert fra appen, og window.CESIUM_BASE_URL satt før Cesium lastes. Sett det opp for byggverktøyet appen bruker.
+- Hvert kall koster penger, så hold antallet nede: sett screenSpaceCameraController.maximumZoomDistance til 20000, globe.maximumScreenSpaceError til 4 og globe.tileCacheSize til 300, gi tilesettene maximumScreenSpaceError 24, og vis trærne bare når kameraet er under 2000 meter (show = false på tilesettet ellers). Lag Viewer bare én gang, også når komponenten rendres på nytt.
+- Vis kildehenvisningen «© 2026 Norkart AS, Geovekst og kommunene, Oslo Kommune PBE, OpenStreetMap» synlig i kartet hele tiden. I CesiumJS: viewer.creditDisplay.addStaticCredit(new Cesium.Credit(tekst, true)). Ikke skjul den.
 - Les 3D-nøkkelen fra miljøvariabelen NORKART_3D_API_KEY og Flyfoto-nøkkelen fra NORKART_FLYFOTO_API_KEY, med det prefikset byggverktøyet krever for at de skal nå nettleseren (VITE_ med Vite). Ikke spør meg om dem, og ikke skriv dem i koden.
 - Legg til variablene i env-filen prosjektet bruker (lag .env hvis ingen finnes, og la resten av filen være). Sørg for at filen står i .gitignore, og si hvilken fil jeg skal lime nøklene inn i.
 
@@ -112,4 +117,5 @@ Feilkoder: https://github.com/Norkart/API-documentation/blob/main/Kartdata/READM
 ## Verdt å vite
 
 - **Nøkkelen er synlig i nettleseren.** Alle kall med den telles på virksomheten deres. Legg den aldri i koden eller i git, og ikke del den i chatten med assistenten.
+- **Kildehenvisningen skal vises i kartet.** Promptene ber assistenten legge den inn. Sjekk at den står i kartet før du publiserer. Se [Kildehenvisning](README.md#kildehenvisning).
 - **Hvert kall trekkes fra saldoen deres**, også flisene kartet henter. Følg med på forbruket i Kartdata mens du tester.

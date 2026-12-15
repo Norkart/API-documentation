@@ -42,6 +42,9 @@ maplibregl.setWorkerUrl(maplibreWorkerUrl);
 // Kartet tegnes i <div id="map"></div>, som må ha en høyde, for eksempel 500px.
 const norkart = 'https://kartdata.api.norkart.no/';
 
+// Kildehenvisningen som skal vises i alle kart.
+const attribution = '© 2026 Norkart AS, Geovekst og kommunene, Oslo Kommune PBE, OpenStreetMap';
+
 // API-nøkkelen fra env-filen. Med Vite må navnet starte med VITE_ for å nå nettleseren.
 const apiKey = import.meta.env.VITE_NORKART_VEKTOR_API_KEY;
 
@@ -59,6 +62,8 @@ new maplibregl.Map({
   center: [15, 65],
   zoom: 3.5,
   transformRequest: (url) => ({url: url.startsWith(norkart) ? withApiKey(url) : url}),
+  // Kildehenvisningen skal alltid vises i kartet.
+  attributionControl: {customAttribution: attribution},
 });
 ```
 
