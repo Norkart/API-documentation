@@ -10,7 +10,7 @@ https://kartdata.api.norkart.no
 
 | Tjeneste | Base-URL | Eksempel på inngang | Format | Dokumentasjon |
 | --- | --- | --- | --- | --- |
-| Bakgrunnskart vektor API | `https://kartdata.api.norkart.no/vektor-basiskart/` | `…/vektor-basiskart/standard/style.json` | Kartstil (style.json) med vektorfliser | [vektor-basiskart.md](vektor-basiskart.md) |
+| Bakgrunnskart vektor API | `https://kartdata.api.norkart.no/vektor-basiskart/` | `…/vektor-basiskart/standard/style.json` | Kartstil (style.json) med vektorfliser | [bakgrunnskart-vektor.md](bakgrunnskart-vektor.md) |
 | Flyfoto API | `https://kartdata.api.norkart.no/flyfoto/` | `…/flyfoto/ortofoto/style.json` | Kartstil (style.json) med rasterfliser | [flyfoto.md](flyfoto.md) |
 | 3D-kart API: bygg | `https://kartdata.api.norkart.no/3d-kart/3d-tiles/` | `…/3d-kart/3d-tiles/tileserver.fcgi/tileset.json` | 3D Tiles | [3d-kart.md](3d-kart.md) |
 | 3D-kart API: trær | `https://kartdata.api.norkart.no/3d-kart/3d-tiles/` | `…/3d-kart/3d-tiles/tileserver_skog.fcgi/tileset.json` | 3D Tiles | [3d-kart.md](3d-kart.md) |

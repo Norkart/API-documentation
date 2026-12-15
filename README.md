@@ -11,7 +11,7 @@ Explore our [code examples and tutorials](<code and tutorials/README.md>) to see
 APIs bought self-service through [Kartdata](https://kartdata.norkart.no), all on one base URL, `https://kartdata.api.norkart.no`. Documentation in Norwegian:
 
 * [Kartdata: overview, API key and troubleshooting](Kartdata/README.md)
-* [Bakgrunnskart vektor API](Kartdata/vektor-basiskart.md)
+* [Bakgrunnskart vektor API](Kartdata/bakgrunnskart-vektor.md)
 * [Flyfoto API](Kartdata/flyfoto.md)
 * [3D-kart API](Kartdata/3d-kart.md)
 * [Example prompts for AI coding assistants](Kartdata/ki-prompter.md)

@@ -30,7 +30,7 @@ Regler:
 - Les API-nøkkelen fra miljøvariabelen VITE_NORKART_VEKTOR_API_KEY. Ikke spør meg om den, og ikke skriv den i koden.
 - Legg variabelen i .env, sørg for at .env står i .gitignore, og si hvilken fil jeg skal lime nøkkelen inn i.
 
-Dokumentasjon: https://github.com/Norkart/API-documentation/blob/main/Kartdata/vektor-basiskart.md
+Dokumentasjon: https://github.com/Norkart/API-documentation/blob/main/Kartdata/bakgrunnskart-vektor.md
 ```
 
 ## Bakgrunnskart vektor API i en app du har
@@ -47,7 +47,7 @@ Regler:
 - Les API-nøkkelen fra miljøvariabelen NORKART_VEKTOR_API_KEY, med det prefikset byggverktøyet krever for at den skal nå nettleseren (VITE_NORKART_VEKTOR_API_KEY med Vite). Ikke spør meg om den, og ikke skriv den i koden.
 - Legg til variabelen i env-filen prosjektet bruker (lag .env hvis ingen finnes, og la resten av filen være). Sørg for at filen står i .gitignore, og si hvilken fil jeg skal lime nøkkelen inn i.
 
-Dokumentasjon: https://github.com/Norkart/API-documentation/blob/main/Kartdata/vektor-basiskart.md
+Dokumentasjon: https://github.com/Norkart/API-documentation/blob/main/Kartdata/bakgrunnskart-vektor.md
 ```
 
 ## Flyfoto API
