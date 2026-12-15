@@ -1,6 +1,6 @@
 # 3D-kart API
 
-Terreng, bygg og trær over Norge i 3D, for [CesiumJS](https://cesium.com/platform/cesiumjs/) eller andre 3D-biblioteker som leser formatene under. Flyfoto er ikke med i 3D-kart API. Vil du ha flyfoto som tekstur på terrenget, trenger du også [Flyfoto API](flyfoto.md) og nøkkelen til det.
+Terreng, bygg og trær over Norge i 3D, for [CesiumJS](https://cesium.com/platform/cesiumjs/) eller andre 3D-biblioteker som leser formatene under. Flyfoto er ikke med i 3D-kart API. Vil du ha flyfoto som tekstur på terrenget, må du også aktivere tilgang til [Flyfoto API](flyfoto.md) og bruke nøkkelen til det.
 
 Felles informasjon om API-nøkkel, forbruk og feilkoder står i [Kartdata-oversikten](README.md).
 
@@ -34,7 +34,7 @@ const norkart = 'https://kartdata.api.norkart.no/';
 // API-nøkkelen fra env-filen. Med Vite må navnet starte med VITE_ for å nå nettleseren.
 const apiKey = import.meta.env.VITE_NORKART_3D_API_KEY;
 
-// Flyfoto er ikke med i 3D-kart API. Teksturen krever et abonnement på Flyfoto API og nøkkelen til det.
+// Flyfoto er ikke med i 3D-kart API. Teksturen krever tilgang til Flyfoto API og nøkkelen til det.
 const flyfotoKey = import.meta.env.VITE_NORKART_FLYFOTO_API_KEY;
 
 // Nøkkelen står i url-en, og Cesium tar den med på alle url-er den lager ut fra ressursen.
@@ -91,7 +91,7 @@ Se de [felles feilkodene](README.md#feilsøking).
 | Symptom | Årsak og tiltak |
 | --- | --- |
 | `403` på `layer.json` eller `tileset.json` | Nøkkelen mangler, er feil eller gjelder en annen tjeneste. Bruk 3D-nøkkelen som `api_key`. |
-| Terrenget har ingen tekstur, eller `401` på `/flyfoto/…` | Flyfoto-nøkkelen mangler eller er feil. Teksturen krever et abonnement på Flyfoto API og nøkkelen til det, ikke 3D-nøkkelen. |
+| Terrenget har ingen tekstur, eller `401` på `/flyfoto/…` | Flyfoto-nøkkelen mangler eller er feil. Teksturen krever tilgang til Flyfoto API og nøkkelen til det, ikke 3D-nøkkelen. Aktiver Flyfoto API på [kartdata.norkart.no](https://kartdata.norkart.no). |
 | CORS-feil i nettleseren | Nøkkelen sendes som header. Send den som `api_key` i URL-en. |
 | Trærne mangler tekstur (`403` på `/3d-tiles/models/…`) | Nøkkelen er ikke med på kallene Cesium lager selv. Lag tilesettet med `Cesium.Resource` og `queryParameters`, som i eksempelet. |
 | Feil om `Workers` eller `Assets` i konsollen | `CESIUM_BASE_URL` er ikke satt, eller Cesiums statiske filer serveres ikke fra appen. |

@@ -1,6 +1,6 @@
 # Norkart Kartdata: API-er på kartdata.api.norkart.no
 
-[Kartdata](https://kartdata.norkart.no) er Norkarts selvbetjente løsning for kart-API-er. Du registrerer virksomheten, forhåndskjøper en saldo hos oss og henter en API-nøkkel per tjeneste. Alle tjenestene nås på én adresse:
+[Kartdata](https://kartdata.norkart.no) er Norkarts selvbetjente løsning for kart-API-er. Du registrerer virksomheten, forhåndskjøper en saldo hos oss, aktiverer tilgang til API-tjenestene du vil bruke og henter en API-nøkkel per tjeneste. Alle tjenestene nås på én adresse:
 
 ```
 https://kartdata.api.norkart.no
@@ -21,7 +21,7 @@ Tjenestene svarer bare på `GET`.
 ## Kom i gang
 
 1. Registrer virksomheten på [kartdata.norkart.no](https://kartdata.norkart.no).
-2. Forhåndskjøp en saldo (minst 5 000 kr) og bestill tjenesten du vil bruke.
+2. Forhåndskjøp en saldo (minst 5 000 kr) og aktiver tilgang til tjenesten du vil bruke.
 3. Hent API-nøkkelen for tjenesten i Kartdata. Du får én nøkkel per tjeneste, og nøkkelen gir bare tilgang til den tjenesten.
 4. Test nøkkelen. Kommandoen skal skrive ut `200`:
 
@@ -30,7 +30,7 @@ curl -s -o /dev/null -w "%{http_code}\n" \
   "https://kartdata.api.norkart.no/vektor-basiskart/standard/style.json?api_key=$NORKART_VEKTOR_API_KEY"
 ```
 
-Bytt ut adressen med inngangen til tjenesten du har kjøpt (se tabellen over).
+Bytt ut adressen med inngangen til tjenesten du har aktivert (se tabellen over).
 
 ## API-nøkkel
 
@@ -51,7 +51,7 @@ Det gjelder ikke bare inngangen (`style.json`, `tileset.json`, `layer.json`). Ka
 
 Du betaler ved å forhåndskjøpe en saldo hos oss. Minste kjøp er 5 000 kr, og saldoen gjelder alle tjenestene i Kartdata.
 
-Hvert kall med nøkkelen telles, også flisene og filene kartbiblioteket henter selv, og trekkes fra saldoen. Du ser forbruket og saldoen i Kartdata.
+Hvert kall med nøkkelen telles, også flisene og filene kartbiblioteket henter selv, og trekkes fra saldoen. Du ser forbruket og saldoen på [kartdata.norkart.no](https://kartdata.norkart.no). Der fyller du også på saldoen når den er tom.
 
 ## Feilsøking
 
@@ -60,7 +60,7 @@ Hvert kall med nøkkelen telles, også flisene og filene kartbiblioteket henter 
 | `401` på Vektor basiskart eller Flyfoto | Nøkkelen mangler eller er feil. | Sjekk at `api_key` er med og at nøkkelen er riktig. |
 | `401` bare på fliser, sprites eller fonter | Nøkkelen er lagt på inngangen, men ikke på kallene biblioteket gjør selv. | Legg nøkkelen på alle URL-er til `kartdata.api.norkart.no` (`transformRequest` i MapLibre, `Cesium.Resource` i Cesium). |
 | `403` på 3D-kart | Nøkkelen mangler, er feil eller gjelder en annen tjeneste. | Bruk nøkkelen for 3D-kart, og send den som `api_key`. |
-| `403` på `style.json` | Kartstilen finnes ikke, eller den er ikke med i tjenesten du har kjøpt. | Se hvilke stiler tjenesten gir i dokumentasjonen for tjenesten. |
+| `403` på `style.json` | Kartstilen finnes ikke, eller den er ikke med i tjenesten du har aktivert. | Se hvilke stiler tjenesten gir i dokumentasjonen for tjenesten. |
 | `404` | Adressen finnes ikke, eller stilnavnet har store bokstaver. | Sjekk stien mot tabellen over. Stilnavn skrives med små bokstaver. |
 | `429` | For mange kall. Grensen gjelder per kunde, så alle brukerne av appen deler den. | Vent litt og prøv igjen. |
 

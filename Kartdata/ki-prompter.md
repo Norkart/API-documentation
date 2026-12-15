@@ -6,7 +6,7 @@ Felles informasjon om API-nøkkel, forbruk og feilkoder står i [Kartdata-oversi
 
 ## Slik gjør du det
 
-1. Kjøp tjenesten og hent API-nøkkelen på [kartdata.norkart.no](https://kartdata.norkart.no).
+1. Aktiver tilgang til tjenesten og hent API-nøkkelen på [kartdata.norkart.no](https://kartdata.norkart.no).
 2. Kopier prompten for tjenesten din og lim den inn hos assistenten.
 3. Assistenten legger til en env-fil, som oftest `.env`, og sier hvilken fil nøkkelen skal inn i. Lim inn nøkkelen der. Ikke lim den inn i chatten.
 4. Start appen på nytt, slik at den leser nøkkelen.
@@ -70,7 +70,7 @@ Dokumentasjon: https://github.com/Norkart/API-documentation/blob/main/Kartdata/f
 
 ## 3D-kart API
 
-Bytt ut `[ADRESSE]` med stedet kartet skal starte på. Flyfoto som tekstur krever også Flyfoto API. Uten den viser kartet terreng, bygg og trær uten tekstur.
+Bytt ut `[ADRESSE]` med stedet kartet skal starte på. Flyfoto som tekstur krever at du også har aktivert tilgang til Flyfoto API. Uten den viser kartet terreng, bygg og trær uten tekstur.
 
 ```text
 Vis Norkart 3D-kart API med terreng, bygg og trær i appen min, sentrert på [ADRESSE]. Bruk 3D-biblioteket appen har, eller CesiumJS hvis den ikke har noe.
