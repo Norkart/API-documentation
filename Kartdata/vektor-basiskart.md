@@ -1,4 +1,4 @@
-# API Vektor basiskart
+# Bakgrunnskart vektor API
 
 Ferdig stylede bakgrunnskart over hele Norge i vektorformat, med daglig oppdatering fra kommunene. Kartene leveres som en kartstil (`style.json`) etter [MapLibre Style Specification](https://maplibre.org/maplibre-style-spec/), som er den samme som Mapbox Style Specification. De kan brukes i alle kartbiblioteker som leser den, for eksempel MapLibre GL JS, OpenLayers med `ol-mapbox-style` og MapLibre Native på mobil.
 

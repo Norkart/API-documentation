@@ -15,10 +15,10 @@ Promptene ber assistenten bruke kartbiblioteket appen allerede har. Har appen in
 
 ## Ny app med kart over Norge
 
-Bruk denne hvis du starter fra null. Den lager en enkel nettside med Vite og API Vektor basiskart.
+Bruk denne hvis du starter fra null. Den lager en enkel nettside med Vite og Bakgrunnskart vektor API.
 
 ```text
-Lag en ny nettside med Vite og MapLibre GL JS som viser et kart over hele Norge i full skjerm, med Norkart Vektor basiskart som bakgrunnskart. Legg til en knapp som bytter mellom kartstilene standard, greyscale og darkmode.
+Lag en ny nettside med Vite og MapLibre GL JS som viser et kart over hele Norge i full skjerm, med bakgrunnskart fra Norkart Bakgrunnskart vektor API. Legg til en knapp som bytter mellom kartstilene standard, greyscale og darkmode.
 
 Adresser (bytt standard i adressen med stilnavnet):
 - Kartstil (style.json): https://kartdata.api.norkart.no/vektor-basiskart/standard/style.json
@@ -33,10 +33,10 @@ Regler:
 Dokumentasjon: https://github.com/Norkart/API-documentation/blob/main/Kartdata/vektor-basiskart.md
 ```
 
-## API Vektor basiskart i en app du har
+## Bakgrunnskart vektor API i en app du har
 
 ```text
-Legg til Norkart Vektor basiskart som bakgrunnskart i appen min, zoomet slik at hele Norge vises. Bruk kartbiblioteket appen har, eller MapLibre GL JS hvis den ikke har noe.
+Legg til et bakgrunnskart fra Norkart Bakgrunnskart vektor API i appen min, zoomet slik at hele Norge vises. Bruk kartbiblioteket appen har, eller MapLibre GL JS hvis den ikke har noe.
 
 Adresser:
 - Kartstil (style.json): https://kartdata.api.norkart.no/vektor-basiskart/standard/style.json

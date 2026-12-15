@@ -10,7 +10,7 @@ https://kartdata.api.norkart.no
 
 | Tjeneste | Base-URL | Eksempel på inngang | Format | Dokumentasjon |
 | --- | --- | --- | --- | --- |
-| API Vektor basiskart | `https://kartdata.api.norkart.no/vektor-basiskart/` | `…/vektor-basiskart/standard/style.json` | Kartstil (style.json) med vektorfliser | [vektor-basiskart.md](vektor-basiskart.md) |
+| Bakgrunnskart vektor API | `https://kartdata.api.norkart.no/vektor-basiskart/` | `…/vektor-basiskart/standard/style.json` | Kartstil (style.json) med vektorfliser | [vektor-basiskart.md](vektor-basiskart.md) |
 | Flyfoto API | `https://kartdata.api.norkart.no/flyfoto/` | `…/flyfoto/ortofoto/style.json` | Kartstil (style.json) med rasterfliser | [flyfoto.md](flyfoto.md) |
 | 3D-kart API: bygg | `https://kartdata.api.norkart.no/3d-kart/3d-tiles/` | `…/3d-kart/3d-tiles/tileserver.fcgi/tileset.json` | 3D Tiles | [3d-kart.md](3d-kart.md) |
 | 3D-kart API: trær | `https://kartdata.api.norkart.no/3d-kart/3d-tiles/` | `…/3d-kart/3d-tiles/tileserver_skog.fcgi/tileset.json` | 3D Tiles | [3d-kart.md](3d-kart.md) |
@@ -57,7 +57,7 @@ Hvert kall med nøkkelen telles, også flisene og filene kartbiblioteket henter 
 
 | Status | Betyr | Tiltak |
 | --- | --- | --- |
-| `401` på Vektor basiskart eller Flyfoto | Nøkkelen mangler eller er feil. | Sjekk at `api_key` er med og at nøkkelen er riktig. |
+| `401` på Bakgrunnskart vektor API eller Flyfoto API | Nøkkelen mangler eller er feil. | Sjekk at `api_key` er med og at nøkkelen er riktig. |
 | `401` bare på fliser, sprites eller fonter | Nøkkelen er lagt på inngangen, men ikke på kallene biblioteket gjør selv. | Legg nøkkelen på alle URL-er til `kartdata.api.norkart.no` (`transformRequest` i MapLibre, `Cesium.Resource` i Cesium). |
 | `403` på 3D-kart | Nøkkelen mangler, er feil eller gjelder en annen tjeneste. | Bruk nøkkelen for 3D-kart, og send den som `api_key`. |
 | `403` på `style.json` | Kartstilen finnes ikke, eller den er ikke med i tjenesten du har aktivert. | Se hvilke stiler tjenesten gir i dokumentasjonen for tjenesten. |
