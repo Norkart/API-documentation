@@ -1,4 +1,4 @@
-# API Vektor basiskart
+# Bakgrunnskart vektor API
 
 Ferdig stylede bakgrunnskart over hele Norge i vektorformat, med daglig oppdatering fra kommunene. Kartene leveres som en kartstil (`style.json`) etter [MapLibre Style Specification](https://maplibre.org/maplibre-style-spec/), som er den samme som Mapbox Style Specification. De kan brukes i alle kartbiblioteker som leser den, for eksempel MapLibre GL JS, OpenLayers med `ol-mapbox-style` og MapLibre Native på mobil.
 
@@ -7,7 +7,7 @@ Felles informasjon om API-nøkkel, forbruk og feilkoder står i [Kartdata-oversi
 ## Adresse
 
 ```
-https://api.kartdata.norkart.no/vektor-basiskart/{stil}/style.json?api_key={DIN_API_NØKKEL}
+https://kartdata.api.norkart.no/vektor-basiskart/{stil}/style.json?api_key={DIN_API_NØKKEL}
 ```
 
 ## Kartstiler
@@ -32,11 +32,15 @@ npm install maplibre-gl
 ```
 
 ```javascript
-import maplibregl from 'maplibre-gl';
+import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+
+// Med Vite finner ikke MapLibre workeren sin selv, så pek på den.
+maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
 // Kartet tegnes i <div id="map"></div>, som må ha en høyde, for eksempel 500px.
-const norkart = 'https://api.kartdata.norkart.no/';
+const norkart = 'https://kartdata.api.norkart.no/';
 
 // API-nøkkelen fra env-filen. Med Vite må navnet starte med VITE_ for å nå nettleseren.
 const apiKey = import.meta.env.VITE_NORKART_VEKTOR_API_KEY;
@@ -57,6 +61,8 @@ new maplibregl.Map({
   transformRequest: (url) => ({url: url.startsWith(norkart) ? withApiKey(url) : url}),
 });
 ```
+
+Eksempelet bruker Vite. `?worker&url` er Vite sin måte å hente adressen til MapLibre-workeren på. Med et annet byggverktøy gir du `setWorkerUrl` adressen til `maplibre-gl/dist/maplibre-gl-worker.mjs` slik byggverktøyet gjør det.
 
 `transformRequest` kalles for hvert kall kartet gjør. Sjekken på `norkart` gjør at nøkkelen bare sendes til Norkart, ikke til andre verter.
 
