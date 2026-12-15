@@ -66,6 +66,8 @@ Alle svar har headeren `X-Correlation-ID`. Ta den med når du kontakter oss om e
 
 ## Bruke en KI-kodeassistent
 
+Ferdige prompter du kan kopiere, for hver tjeneste og for en ny app, står i [Kom i gang med en KI-assistent](ki-prompter.md).
+
 Ber du en KI-assistent (Claude, Copilot, Cursor o.l.) legge inn kartet, gi den disse reglene sammen med adressen til tjenesten:
 
 - Send API-nøkkelen som query-parameteren `api_key` på alle kall til `https://kartdata.api.norkart.no/`, også kallene kartbiblioteket gjør selv (fliser, sprites, fonter). Ikke send den i en header.

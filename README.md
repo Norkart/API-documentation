@@ -14,6 +14,7 @@ APIs bought self-service through [Kartdata](https://kartdata.norkart.no), all on
 * [API Vektor basiskart](Kartdata/vektor-basiskart.md)
 * [Flyfoto API](Kartdata/flyfoto.md)
 * [3D-kart API](Kartdata/3d-kart.md)
+* [Example prompts for AI coding assistants](Kartdata/ki-prompter.md)
 
 ### API Documentation
 We provide detailed documentation for the following APIs:
