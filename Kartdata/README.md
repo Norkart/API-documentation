@@ -1,6 +1,6 @@
 # Norkart Kartdata: API-er på kartdata.api.norkart.no
 
-[Kartdata](https://kartdata.norkart.no) er Norkarts selvbetjente løsning for kart-API-er. Du registrerer virksomheten, kjøper credits og henter en API-nøkkel per tjeneste. Alle tjenestene nås på én adresse:
+[Kartdata](https://kartdata.norkart.no) er Norkarts selvbetjente løsning for kart-API-er. Du registrerer virksomheten, forhåndskjøper en saldo hos oss og henter en API-nøkkel per tjeneste. Alle tjenestene nås på én adresse:
 
 ```
 https://kartdata.api.norkart.no
@@ -21,7 +21,7 @@ Tjenestene svarer bare på `GET`.
 ## Kom i gang
 
 1. Registrer virksomheten på [kartdata.norkart.no](https://kartdata.norkart.no).
-2. Kjøp credits og bestill tjenesten du vil bruke.
+2. Forhåndskjøp en saldo (minst 5 000 kr) og bestill tjenesten du vil bruke.
 3. Hent API-nøkkelen for tjenesten i Kartdata. Du får én nøkkel per tjeneste, og nøkkelen gir bare tilgang til den tjenesten.
 4. Test nøkkelen. Kommandoen skal skrive ut `200`:
 
@@ -47,9 +47,11 @@ Det gjelder ikke bare inngangen (`style.json`, `tileset.json`, `layer.json`). Ka
 - **Hold nøkkelen utenfor koden.** Les den fra en miljøvariabel og legg env-filen i `.gitignore`. Med Vite må variabelen starte med `VITE_` for å nå nettleseren, for eksempel `VITE_NORKART_VEKTOR_API_KEY`.
 - **Nøkkelen er synlig i en nettleserapp.** Alle kall med nøkkelen telles på virksomheten deres. Hvis nøkkelen har lekket, kontakt oss så får dere en ny.
 
-## Forbruk og credits
+## Saldo og forbruk
 
-Hvert kall med nøkkelen telles, også flisene og filene kartbiblioteket henter selv, og trekkes fra virksomhetens forhåndsbetalte credits. Du ser forbruket i Kartdata.
+Du betaler ved å forhåndskjøpe en saldo hos oss. Minste kjøp er 5 000 kr, og saldoen gjelder alle tjenestene i Kartdata.
+
+Hvert kall med nøkkelen telles, også flisene og filene kartbiblioteket henter selv, og trekkes fra saldoen. Du ser forbruket og saldoen i Kartdata.
 
 ## Feilsøking
 

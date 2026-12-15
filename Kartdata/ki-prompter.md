@@ -112,4 +112,4 @@ Feilkoder: https://github.com/Norkart/API-documentation/blob/main/Kartdata/READM
 ## Verdt å vite
 
 - **Nøkkelen er synlig i nettleseren.** Alle kall med den telles på virksomheten deres. Legg den aldri i koden eller i git, og ikke del den i chatten med assistenten.
-- **Hvert kall koster credits**, også flisene kartet henter. Følg med på forbruket i Kartdata mens du tester.
+- **Hvert kall trekkes fra saldoen deres**, også flisene kartet henter. Følg med på forbruket i Kartdata mens du tester.
