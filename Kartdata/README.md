@@ -1,5 +1,7 @@
 # Norkart Kartdata: API-er på kartdata.api.norkart.no
 
+> **Få tilgang, se forbruk og hent API-nøkkel på [kartdata.norkart.no](https://kartdata.norkart.no).**
+
 [Kartdata](https://kartdata.norkart.no) er Norkarts selvbetjente løsning for kart-API-er. Du registrerer virksomheten, forhåndskjøper en saldo hos oss, aktiverer tilgang til API-tjenestene du vil bruke og henter en API-nøkkel per tjeneste. Alle tjenestene nås på én adresse:
 
 ```
@@ -47,11 +49,39 @@ Det gjelder ikke bare inngangen (`style.json`, `tileset.json`, `layer.json`). Ka
 - **Hold nøkkelen utenfor koden.** Les den fra en miljøvariabel og legg env-filen i `.gitignore`. Med Vite må variabelen starte med `VITE_` for å nå nettleseren, for eksempel `VITE_NORKART_VEKTOR_API_KEY`.
 - **Nøkkelen er synlig i en nettleserapp.** Alle kall med nøkkelen telles på virksomheten deres. Hvis nøkkelen har lekket, kontakt oss så får dere en ny.
 
+## Kildehenvisning
+
+Alle kart som bruker tjenestene i Kartdata, må vise denne kildehenvisningen synlig i kartet:
+
+```text
+© 2026 Norkart AS, Geovekst og kommunene, Oslo kommune PBE, OpenStreetMap
+```
+
+Det gjelder Bakgrunnskart vektor API, Flyfoto API og 3D-kart API, både i nettsider og i apper.
+
+- **MapLibre GL JS:** legg teksten i `attributionControl: {customAttribution: …, compact: false}`. Uten `compact: false` blir kildehenvisningen en liten i-knapp når kartet er 640 piksler bredt eller smalere.
+- **CesiumJS:** legg den til med `viewer.creditDisplay.addStaticCredit(new Cesium.Credit(…, true))`.
+- **Ikke skjul den.** Ikke slå av kildehenvisningen med `attributionControl: false` eller skjul den med CSS.
+
+Kodeeksemplene for hver tjeneste viser hvordan.
+
 ## Saldo og forbruk
 
 Du betaler ved å forhåndskjøpe en saldo hos oss. Minste kjøp er 5 000 kr, og saldoen gjelder alle tjenestene i Kartdata.
 
 Hvert kall med nøkkelen telles, også flisene og filene kartbiblioteket henter selv, og trekkes fra saldoen. Du ser forbruket og saldoen på [kartdata.norkart.no](https://kartdata.norkart.no). Der fyller du også på saldoen når den er tom.
+
+### Tips til hvordan du begrenser antall kall
+
+Et kart henter mange fliser, og det er antallet kall som teller. Dette gjelder alle tjenestene:
+
+- **Begrens området og zoomen.** I MapLibre holder `maxBounds` kartet innenfor området appen trenger, og `minZoom` hindrer at brukeren zoomer ut over hele landet.
+- **Lag kartet én gang.** Et nytt kart henter kartstil, fliser, sprites og fonter på nytt. I React og lignende rammeverk lager en ny rendering eller hot reload ellers kartet på nytt. Bytter du kartstil, bruk `map.setStyle` på kartet du har.
+- **La nettleseren mellomlagre.** Fliser nettleseren har lagret, hentes ikke fra oss på nytt. Ikke legg til parametere som endrer seg i URL-en, som et tidsstempel, og bruk den samme nøkkelen hele tiden.
+- **La være å hente utløpte fliser på nytt.** MapLibre henter fliser på nytt når de går ut på dato. Står kartet åpent lenge, sparer `refreshExpiredTiles: false` kall. Ulempen er at kartet ikke viser dagens oppdateringer før brukeren laster siden på nytt.
+- **Følg med mens du utvikler.** Fanen Nettverk (Network) i utviklerverktøyene i nettleseren viser hvert kall. Filtrer på `kartdata.api.norkart.no`.
+
+3D-kart gjør flest kall. Se tipsene for CesiumJS i [3D-kart](3d-kart.md#tips-til-hvordan-du-begrenser-antall-kall).
 
 ## Feilsøking
 
