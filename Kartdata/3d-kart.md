@@ -1,5 +1,7 @@
 # 3D-kart API
 
+> **Få tilgang, se forbruk og hent API-nøkkel på [kartdata.norkart.no](https://kartdata.norkart.no).**
+
 Terreng, bygg og trær over Norge i 3D, for [CesiumJS](https://cesium.com/platform/cesiumjs/) eller andre 3D-biblioteker som leser formatene under. Flyfoto er ikke med i 3D-kart API. Vil du ha flyfoto som tekstur på terrenget, må du også aktivere tilgang til [Flyfoto API](flyfoto.md) og bruke nøkkelen til det.
 
 Felles informasjon om API-nøkkel, forbruk og feilkoder står i [Kartdata-oversikten](README.md).
@@ -45,7 +47,7 @@ const viewer = new Cesium.Viewer('map', {baseLayer: false, baseLayerPicker: fals
 
 // Kildehenvisningen skal alltid vises i kartet.
 viewer.creditDisplay.addStaticCredit(
-  new Cesium.Credit('© 2026 Norkart AS, Geovekst og kommunene, Oslo Kommune PBE, OpenStreetMap', true),
+  new Cesium.Credit('© 2026 Norkart AS, Geovekst og kommunene, Oslo kommune PBE, OpenStreetMap', true),
 );
 
 viewer.terrainProvider = await Cesium.CesiumTerrainProvider.fromUrl(

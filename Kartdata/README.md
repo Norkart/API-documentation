@@ -1,5 +1,7 @@
 # Norkart Kartdata: API-er på kartdata.api.norkart.no
 
+> **Få tilgang, se forbruk og hent API-nøkkel på [kartdata.norkart.no](https://kartdata.norkart.no).**
+
 [Kartdata](https://kartdata.norkart.no) er Norkarts selvbetjente løsning for kart-API-er. Du registrerer virksomheten, forhåndskjøper en saldo hos oss, aktiverer tilgang til API-tjenestene du vil bruke og henter en API-nøkkel per tjeneste. Alle tjenestene nås på én adresse:
 
 ```
@@ -52,12 +54,12 @@ Det gjelder ikke bare inngangen (`style.json`, `tileset.json`, `layer.json`). Ka
 Alle kart som bruker tjenestene i Kartdata, må vise denne kildehenvisningen synlig i kartet:
 
 ```text
-© 2026 Norkart AS, Geovekst og kommunene, Oslo Kommune PBE, OpenStreetMap
+© 2026 Norkart AS, Geovekst og kommunene, Oslo kommune PBE, OpenStreetMap
 ```
 
 Det gjelder Bakgrunnskart vektor API, Flyfoto API og 3D-kart API, både i nettsider og i apper.
 
-- **MapLibre GL JS:** legg teksten i `attributionControl: {customAttribution: …}`.
+- **MapLibre GL JS:** legg teksten i `attributionControl: {customAttribution: …, compact: false}`. Uten `compact: false` blir kildehenvisningen en liten i-knapp når kartet er 640 piksler bredt eller smalere.
 - **CesiumJS:** legg den til med `viewer.creditDisplay.addStaticCredit(new Cesium.Credit(…, true))`.
 - **Ikke skjul den.** Ikke slå av kildehenvisningen med `attributionControl: false` eller skjul den med CSS.
 

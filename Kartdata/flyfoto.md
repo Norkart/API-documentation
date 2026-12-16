@@ -1,5 +1,7 @@
 # Flyfoto API
 
+> **Få tilgang, se forbruk og hent API-nøkkel på [kartdata.norkart.no](https://kartdata.norkart.no).**
+
 Oppdaterte flyfoto (ortofoto) over hele Norge. Flyfotoene leveres som en kartstil (`style.json`) med rasterfliser, etter [MapLibre Style Specification](https://maplibre.org/maplibre-style-spec/). Den kan brukes i MapLibre GL JS og andre kartbiblioteker som leser MapLibre-stiler.
 
 Felles informasjon om API-nøkkel, forbruk og feilkoder står i [Kartdata-oversikten](README.md).
@@ -39,7 +41,7 @@ maplibregl.setWorkerUrl(maplibreWorkerUrl);
 const norkart = 'https://kartdata.api.norkart.no/';
 
 // Kildehenvisningen som skal vises i alle kart.
-const attribution = '© 2026 Norkart AS, Geovekst og kommunene, Oslo Kommune PBE, OpenStreetMap';
+const attribution = '© 2026 Norkart AS, Geovekst og kommunene, Oslo kommune PBE, OpenStreetMap';
 
 // API-nøkkelen fra env-filen. Med Vite må navnet starte med VITE_ for å nå nettleseren.
 const apiKey = import.meta.env.VITE_NORKART_FLYFOTO_API_KEY;
@@ -58,8 +60,8 @@ new maplibregl.Map({
   center: [15, 65],
   zoom: 3.5,
   transformRequest: (url) => ({url: url.startsWith(norkart) ? withApiKey(url) : url}),
-  // Kildehenvisningen skal alltid vises i kartet.
-  attributionControl: {customAttribution: attribution},
+  // Kildehenvisningen skal alltid vises i kartet. compact: false hindrer at den blir en i-knapp på smale skjermer.
+  attributionControl: {customAttribution: attribution, compact: false},
 });
 ```
 

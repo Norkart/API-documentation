@@ -1,5 +1,7 @@
 # Bakgrunnskart vektor API
 
+> **Få tilgang, se forbruk og hent API-nøkkel på [kartdata.norkart.no](https://kartdata.norkart.no).**
+
 Ferdig stylede bakgrunnskart over hele Norge i vektorformat, med daglig oppdatering fra kommunene. Kartene leveres som en kartstil (`style.json`) etter [MapLibre Style Specification](https://maplibre.org/maplibre-style-spec/), som er den samme som Mapbox Style Specification. De kan brukes i alle kartbiblioteker som leser den, for eksempel MapLibre GL JS, OpenLayers med `ol-mapbox-style` og MapLibre Native på mobil.
 
 Felles informasjon om API-nøkkel, forbruk og feilkoder står i [Kartdata-oversikten](README.md).
@@ -43,7 +45,7 @@ maplibregl.setWorkerUrl(maplibreWorkerUrl);
 const norkart = 'https://kartdata.api.norkart.no/';
 
 // Kildehenvisningen som skal vises i alle kart.
-const attribution = '© 2026 Norkart AS, Geovekst og kommunene, Oslo Kommune PBE, OpenStreetMap';
+const attribution = '© 2026 Norkart AS, Geovekst og kommunene, Oslo kommune PBE, OpenStreetMap';
 
 // API-nøkkelen fra env-filen. Med Vite må navnet starte med VITE_ for å nå nettleseren.
 const apiKey = import.meta.env.VITE_NORKART_VEKTOR_API_KEY;
@@ -62,8 +64,8 @@ new maplibregl.Map({
   center: [15, 65],
   zoom: 3.5,
   transformRequest: (url) => ({url: url.startsWith(norkart) ? withApiKey(url) : url}),
-  // Kildehenvisningen skal alltid vises i kartet.
-  attributionControl: {customAttribution: attribution},
+  // Kildehenvisningen skal alltid vises i kartet. compact: false hindrer at den blir en i-knapp på smale skjermer.
+  attributionControl: {customAttribution: attribution, compact: false},
 });
 ```
 
