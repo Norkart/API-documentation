@@ -89,7 +89,7 @@ viewer.camera.setView({destination: Cesium.Cartesian3.fromDegrees(10.75, 59.91, 
 - **Teksturene til trærne** hentes fra `https://kartdata.api.norkart.no/3d-tiles/models/…`, utenfor `/3d-kart/`. Cesium legger nøkkelen på disse kallene selv når du bruker `Cesium.Resource` som i eksempelet. Har appen en Content Security Policy eller en liste over tillatte adresser, må denne stien være med.
 - **Flyfoto som tekstur** er Flyfoto API, med sin egen nøkkel. Eksempelet legger teksturen på bare når det finnes en Flyfoto-nøkkel, og viser ellers terrenget uten tekstur.
 
-## Færre kall
+## Tips til hvordan du begrenser antall kall
 
 Hvert kall trekkes fra saldoen, og et 3D-kart gjør mange: terrengfliser, bygg, trær, teksturene til trærne og flyfoto. De fleste kallene går til det som er langt unna kameraet, og til det som lastes på nytt. Innstillingene under er i CesiumJS, og tallene er eksempelverdier du justerer etter appen.
 

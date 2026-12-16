@@ -69,7 +69,7 @@ Du betaler ved å forhåndskjøpe en saldo hos oss. Minste kjøp er 5 000 kr, og
 
 Hvert kall med nøkkelen telles, også flisene og filene kartbiblioteket henter selv, og trekkes fra saldoen. Du ser forbruket og saldoen på [kartdata.norkart.no](https://kartdata.norkart.no). Der fyller du også på saldoen når den er tom.
 
-### Slik bruker du færre kall
+### Tips til hvordan du begrenser antall kall
 
 Et kart henter mange fliser, og det er antallet kall som teller. Dette gjelder alle tjenestene:
 
@@ -79,7 +79,7 @@ Et kart henter mange fliser, og det er antallet kall som teller. Dette gjelder a
 - **La være å hente utløpte fliser på nytt.** MapLibre henter fliser på nytt når de går ut på dato. Står kartet åpent lenge, sparer `refreshExpiredTiles: false` kall. Ulempen er at kartet ikke viser dagens oppdateringer før brukeren laster siden på nytt.
 - **Følg med mens du utvikler.** Fanen Nettverk (Network) i utviklerverktøyene i nettleseren viser hvert kall. Filtrer på `kartdata.api.norkart.no`.
 
-3D-kart gjør flest kall. Se [Færre kall](3d-kart.md#færre-kall) for tips til CesiumJS.
+3D-kart gjør flest kall. Se tipsene for CesiumJS i [3D-kart](3d-kart.md#tips-til-hvordan-du-begrenser-antall-kall).
 
 ## Feilsøking
 
