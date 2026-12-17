@@ -7,7 +7,7 @@ REST-API med takflatene på bygg i Norge: helning, retning, lengde, bredde og ar
 
 Takgeometri API er et JSON-API, ikke en karttjeneste. Kall det fra backend, ikke fra klienten i nettleseren (se [API-nøkkel](#api-nøkkel)).
 
-Felles informasjon om forbruk og statuskoder står i [Kartdata-oversikten](README.md).
+Saldoen er felles for alle tjenestene i Kartdata. Se [Saldo og forbruk](README.md#saldo-og-forbruk) i Kartdata-oversikten.
 
 ## Endepunkter
 
@@ -157,5 +157,6 @@ Skal taket vises i et kart i nettleseren, lar du klienten kalle ditt eget backen
 | `400` | Path-parameteren har feil format. | Bygningsnummer er bare sifre. Adresse-ID er 20 tegn. Matrikkel-ID er 20 sifre (se [Endepunkter](#endepunkter)). |
 | `401` | Nøkkelen mangler eller er ugyldig. | Send nøkkelen for Takgeometri i headeren `X-WAAPI-TOKEN`. |
 | `404` | Endepunktet finnes ikke. | Sjekk pathen. Den skal starte med `/takgeometri/takflater/`. |
+| `429` | For mange requester. Grensen gjelder per kunde, så alle brukerne av appen deler den. | Vent litt og prøv igjen (backoff). |
 
-Se også de [felles statuskodene](README.md#feilsøking).
+Alle responser har headeren `X-Correlation-ID`. Ta den med når du kontakter oss om en feil, så finner vi requestet i loggene våre.
