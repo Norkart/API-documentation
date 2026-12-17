@@ -1,6 +1,7 @@
 # Flyfoto API
 
-> **Få tilgang, se forbruk og hent API-nøkkel på [kartdata.norkart.no](https://kartdata.norkart.no).**
+> **Pris og mer om Flyfoto API finner du på [produktsiden på norkart.no](https://www.norkart.no/datatjenester/api-flyfoto).**
+> Tilgang, forbruk og API-nøkkel finner du på [kartdata.norkart.no](https://kartdata.norkart.no).
 
 Oppdaterte flyfoto (ortofoto) over hele Norge. Flyfotoene leveres som en kartstil (`style.json`) med rasterfliser, etter [MapLibre Style Specification](https://maplibre.org/maplibre-style-spec/). Den kan brukes i MapLibre GL JS og andre kartbiblioteker som leser MapLibre-stiler.
 
