@@ -147,9 +147,9 @@ Skal taket vises i et kart i nettleseren, lar du klienten kalle ditt eget backen
 
 ## Verdt å vite
 
-- **Hvert request trekkes fra saldoen.** Et request mot Takgeometri koster mer enn en kartflis. Cache responsen per bygg i stedet for å hente den på nytt hver gang noen ser på bygget, og ikke send requester mens brukeren skriver eller panorerer i kartet. Vent til brukeren har valgt et bygg (debounce).
-- **Ett request per bygg.** Har du bygningsnummeret, bruk bygningsnummer-endepunktet direkte. Koordinatoppslaget returnerer bare én takflate, så du trenger et request til for resten av taket.
-- **Lavere rate limit enn kartene.** Får du `429`, vent litt og prøv igjen (backoff). Grensen gjelder per kunde, så alle brukerne av appen deler den.
+- **Send requestet først når brukeren har valgt et bygg**, for eksempel ved klikk i kartet eller når brukeren velger en adresse. Ikke send et request for hver bokstav brukeren skriver eller hver gang kartet flyttes.
+- **Bruk bygningsnummeret når du har det.** Da får du alle takflatene på bygget i ett request. Et koordinatoppslag gir bare én takflate, så da trenger du ett request til for resten av taket.
+- **`429` betyr for mange requester på kort tid.** Vent litt og prøv igjen. Grensen gjelder API-nøkkelen, så alle brukerne av appen deler den.
 
 ## Feilsøking
 
@@ -159,6 +159,6 @@ Skal taket vises i et kart i nettleseren, lar du klienten kalle ditt eget backen
 | `400` | Path-parameteren har feil format. | Bygningsnummer er bare sifre. Adresse-ID er 20 tegn. Matrikkel-ID er 20 sifre (se [Endepunkter](#endepunkter)). |
 | `401` | Nøkkelen mangler eller er ugyldig. | Send nøkkelen for Takgeometri i headeren `X-WAAPI-TOKEN`. |
 | `404` | Endepunktet finnes ikke. | Sjekk pathen. Den skal starte med `/takgeometri/takflater/`. |
-| `429` | For mange requester. Grensen gjelder per kunde, så alle brukerne av appen deler den. | Vent litt og prøv igjen (backoff). |
+| `429` | For mange requester på kort tid. Grensen gjelder API-nøkkelen, så alle brukerne av appen deler den. | Vent litt og prøv igjen (backoff). |
 
 Alle responser har headeren `X-Correlation-ID`. Ta den med når du kontakter oss om en feil, så finner vi requestet i loggene våre.

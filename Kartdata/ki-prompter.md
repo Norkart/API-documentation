@@ -115,7 +115,7 @@ Regler:
 - Send API-nøkkelen i headeren X-WAAPI-TOKEN, ikke i url-en.
 - Koordinatoppslaget returnerer bare den ene takflaten nærmest koordinaten. Bruk ByggId fra responsen i et nytt request mot bygningsnummer-endepunktet for å hente alle takflatene på bygget.
 - Feltet Geometri er GeoJSON serialisert som string, i WGS84. Deserialiser det med JSON.parse før du rendrer det.
-- Hvert request koster penger: cache responsen per bygg, og ikke send requester mens brukeren skriver eller panorerer i kartet.
+- Hvert request koster penger. Cache responsen for et bygg, og send requestet først når brukeren har valgt et bygg, ikke for hver bokstav brukeren skriver eller hver gang kartet flyttes.
 - Les API-nøkkelen fra miljøvariabelen NORKART_TAKGEOMETRI_API_KEY på serveren, uten prefiks som sender den til nettleseren (ikke VITE_ eller NEXT_PUBLIC_). Ikke spør meg om den, og ikke skriv den i koden.
 - Legg til variabelen i env-filen prosjektet bruker (lag .env hvis ingen finnes, og la resten av filen være). Sørg for at filen står i .gitignore, og si hvilken fil jeg skal lime nøkkelen inn i.
 
