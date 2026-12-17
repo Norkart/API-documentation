@@ -73,6 +73,8 @@ Responsen er et JSON-array med takflater. Finner API-et ingen takflater, er arra
 
 Verdiene i eksempelet viser bare strukturen, og responsen har flere felt enn dette. Alle feltene står i tabellen.
 
+![Et hus med saltak der én takflate er markert, med feltene Geometri, Helning, Bredde, Lengde, Areal3D, Areal2D, Retning, TakfotHoyde og Solinnstraaling tegnet inn](images/takgeometri.svg)
+
 | Felt | Type | Innhold |
 | --- | --- | --- |
 | `TakflateId` | string | ID-en til takflaten. |
