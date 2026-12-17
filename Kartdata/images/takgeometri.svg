@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="tittel beskrivelse">
+  <title id="tittel">Takflate i Takgeometri API</title>
+  <desc id="beskrivelse">Et hus med saltak der den ene takflaten er markert. Tegningen viser feltene Geometri, Helning, Bredde, Lengde, Areal3D, Areal2D, Retning, TakfotHoyde og Solinnstraaling.</desc>
+  <defs>
+    <marker id="pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e3a8a"/>
+    </marker>
+    <marker id="solpil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+    </marker>
+    <marker id="strek" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M5,0 L5,10" stroke="#1e3a8a" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- Bakgrunn, så tegningen også kan leses i mørk modus på GitHub -->
+  <rect x="0" y="0" width="960" height="600" rx="14" fill="#ffffff"/>
+
+  <text x="40" y="46" font-size="22" font-weight="700" fill="#0f172a">Takflate i Takgeometri API</text>
+  <text x="40" y="72" font-size="14" fill="#475569">Tegningen viser én takflate. Et saltak har to takflater, og responsen har én oppføring for hver.</text>
+
+  <!-- Bakken -->
+  <polygon points="170,492 470,492 790,384 490,384" fill="#f1f5f9"/>
+
+  <!-- Huset: bakre takflate, gavlvegg og langvegg -->
+  <polygon points="240,330 340,250 600,160 500,240" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+  <polygon points="440,470 700,380 700,240 440,330" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+  <polygon points="240,470 440,470 440,330 340,250 240,330" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="300" y="390" width="40" height="80" fill="#cbd5e1" stroke="#64748b"/>
+  <polygon points="520,400 570,383 570,343 520,360" fill="#bfdbfe" stroke="#64748b"/>
+
+  <!-- Den markerte takflaten -->
+  <polygon points="440,330 340,250 600,160 700,240" fill="#fdba74" stroke="#c2410c" stroke-width="2.5"/>
+  <g fill="#c2410c">
+    <circle cx="440" cy="330" r="5"/>
+    <circle cx="340" cy="250" r="5"/>
+    <circle cx="600" cy="160" r="5"/>
+    <circle cx="700" cy="240" r="5"/>
+  </g>
+  <text x="520" y="232" font-size="15" font-weight="700" fill="#7c2d12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">Areal3D</text>
+  <text x="520" y="250" font-size="12" fill="#7c2d12" text-anchor="middle">den skrå flaten, m²</text>
+
+  <!-- Geometri -->
+  <line x1="230" y1="194" x2="334" y2="246" stroke="#475569" stroke-width="1.2"/>
+  <text x="40" y="128" font-size="15" font-weight="700" fill="#0f172a" font-family="ui-monospace, Menlo, Consolas, monospace">Geometri</text>
+  <text x="40" y="147" font-size="13" fill="#334155">Omrisset av takflaten som GeoJSON-</text>
+  <text x="40" y="164" font-size="13" fill="#334155">polygon: lengdegrad, breddegrad og</text>
+  <text x="40" y="181" font-size="13" fill="#334155">høyde over havet i hvert hjørne</text>
+
+  <!-- Helning -->
+  <line x1="440" y1="330" x2="380" y2="330" stroke="#1e3a8a" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <path d="M396,330 A44,44 0 0 1 405.6,302.5" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="392" y="318" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace">Helning</text>
+  <text x="392" y="350" font-size="12" fill="#1e3a8a" text-anchor="end">grader</text>
+
+  <!-- Bredde: fra takfot til møne, langs takflaten -->
+  <text x="0" y="0" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" transform="translate(400,277) rotate(38.66)">Bredde</text>
+
+  <!-- Lengde: langs takfoten -->
+  <line x1="447" y1="350" x2="707" y2="260" stroke="#1e3a8a" stroke-width="1.5" marker-start="url(#strek)" marker-end="url(#strek)"/>
+  <text x="0" y="0" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" transform="translate(520,345) rotate(-19.09)">Lengde</text>
+
+  <!-- Retning -->
+  <line x1="556" y1="262" x2="612" y2="307" stroke="#1e3a8a" stroke-width="2.5" marker-end="url(#pil)"/>
+  <text x="620" y="320" font-size="14" font-weight="700" fill="#1e3a8a" font-family="ui-monospace, Menlo, Consolas, monospace">Retning</text>
+
+  <!-- TakfotHoyde -->
+  <line x1="728" y1="380" x2="728" y2="242" stroke="#1e3a8a" stroke-width="1.5" marker-start="url(#pil)" marker-end="url(#pil)"/>
+  <line x1="704" y1="240" x2="736" y2="240" stroke="#1e3a8a" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="738" y="305" font-size="14" font-weight="700" fill="#1e3a8a" font-family="ui-monospace, Menlo, Consolas, monospace">TakfotHoyde</text>
+  <text x="738" y="323" font-size="12" fill="#1e3a8a">bakken til takfoten, m</text>
+
+  <!-- Sola og Solinnstraaling -->
+  <g stroke="#f59e0b" stroke-width="3" stroke-linecap="round">
+    <line x1="840" y1="56" x2="840" y2="44"/>
+    <line x1="840" y1="128" x2="840" y2="116"/>
+    <line x1="804" y1="86" x2="792" y2="86"/>
+    <line x1="888" y1="86" x2="876" y2="86"/>
+    <line x1="815" y1="61" x2="806" y2="52"/>
+    <line x1="865" y1="61" x2="874" y2="52"/>
+    <line x1="815" y1="111" x2="806" y2="120"/>
+    <line x1="865" y1="111" x2="874" y2="120"/>
+  </g>
+  <circle cx="840" cy="86" r="24" fill="#fcd34d" stroke="#f59e0b" stroke-width="2"/>
+  <g stroke="#d97706" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#solpil)">
+    <line x1="806" y1="104" x2="612" y2="190"/>
+    <line x1="814" y1="114" x2="648" y2="214"/>
+    <line x1="824" y1="122" x2="684" y2="232"/>
+  </g>
+  <text x="940" y="160" font-size="15" font-weight="700" fill="#92400e" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace">Solinnstraaling</text>
+  <text x="940" y="178" font-size="12" fill="#92400e" text-anchor="end">snitt per år, kWh/m²</text>
+  <text x="940" y="196" font-size="12" fill="#92400e" text-anchor="end"><tspan font-family="ui-monospace, Menlo, Consolas, monospace">Januar</tspan> … <tspan font-family="ui-monospace, Menlo, Consolas, monospace">Desember</tspan>: per måned</text>
+  <text x="940" y="214" font-size="12" fill="#92400e" text-anchor="end"><tspan font-family="ui-monospace, Menlo, Consolas, monospace">Time_maxprod</tspan>: timen med mest sol</text>
+
+  <!-- Kompass for Retning -->
+  <g transform="translate(870,470)">
+    <circle r="40" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="0" y="-46" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">N</text>
+    <line x1="0" y1="34" x2="0" y2="-34" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="-34" y1="0" x2="34" y2="0" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="0" y1="0" x2="26" y2="21" stroke="#1e3a8a" stroke-width="3" marker-end="url(#pil)"/>
+  </g>
+  <text x="820" y="540" font-size="12" fill="#1e3a8a" text-anchor="middle"><tspan font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">Retning</tspan>: himmelretningen</text>
+  <text x="820" y="556" font-size="12" fill="#1e3a8a" text-anchor="middle">takflaten vender mot, i grader</text>
+
+  <!-- Sett fra siden: Areal3D og Areal2D -->
+  <g transform="translate(40,400)">
+    <text x="0" y="0" font-size="13" font-weight="700" fill="#334155">Sett fra siden</text>
+    <line x1="10" y1="120" x2="150" y2="40" stroke="#c2410c" stroke-width="5" stroke-linecap="round"/>
+    <line x1="10" y1="160" x2="150" y2="160" stroke="#c2410c" stroke-width="3" stroke-dasharray="7 5"/>
+    <line x1="10" y1="120" x2="10" y2="160" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="150" y1="40" x2="150" y2="160" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="64" y="62" font-size="13" font-weight="700" fill="#7c2d12" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="end">Areal3D</text>
+    <text x="64" y="78" font-size="11" fill="#7c2d12" text-anchor="end">skrå flate</text>
+    <text x="80" y="182" font-size="13" font-weight="700" fill="#7c2d12" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">Areal2D</text>
+    <text x="80" y="196" font-size="11" fill="#7c2d12" text-anchor="middle">sett rett ovenfra</text>
+  </g>
+</svg>

@@ -99,6 +99,31 @@ Regler:
 Dokumentasjon: https://github.com/Norkart/API-documentation/blob/main/Kartdata/3d-kart.md
 ```
 
+## Takgeometri API
+
+Takgeometri API er et JSON-API, ikke en karttjeneste, og nøkkelen skal bare ligge i backend. Har appen ingen backend, sier assistenten fra før den skriver kode. Bytt ut `[ADRESSE]` med bygget du vil teste med.
+
+```text
+Vis takflatene og solinnstrålingen for bygget på [ADRESSE] i appen min, med helning, retning, areal og solinnstråling per år for hver takflate. Bruk Norkart Takgeometri API.
+
+Endepunkter:
+- Takflaten nærmest en koordinat: https://kartdata.api.norkart.no/takgeometri/takflater/punkt/utvidet?x={lengdegrad}&y={breddegrad}
+- Alle takflatene på et bygg: https://kartdata.api.norkart.no/takgeometri/takflater/bygning/{bygningsnummer}/utvidet
+
+Regler:
+- Kall API-et fra backend (API-rute eller serverless-funksjon), ikke fra klienten i nettleseren. Har appen ingen backend, si fra før du skriver kode: en nøkkel i nettleseren kan alle besøkende se og bruke, og hvert request trekkes fra saldoen vår.
+- Send API-nøkkelen i headeren X-WAAPI-TOKEN, ikke i url-en.
+- Koordinatoppslaget returnerer bare den ene takflaten nærmest koordinaten. Bruk ByggId fra responsen i et nytt request mot bygningsnummer-endepunktet for å hente alle takflatene på bygget.
+- Feltet Geometri er GeoJSON serialisert som string, i WGS84. Deserialiser det med JSON.parse før du rendrer det.
+- Hvert request koster penger. Cache responsen for et bygg, og send requestet først når brukeren har valgt et bygg, ikke for hver bokstav brukeren skriver eller hver gang kartet flyttes.
+- Les API-nøkkelen fra miljøvariabelen NORKART_TAKGEOMETRI_API_KEY på serveren, uten prefiks som sender den til nettleseren (ikke VITE_ eller NEXT_PUBLIC_). Ikke spør meg om den, og ikke skriv den i koden.
+- Legg til variabelen i env-filen prosjektet bruker (lag .env hvis ingen finnes, og la resten av filen være). Sørg for at filen står i .gitignore, og si hvilken fil jeg skal lime nøkkelen inn i.
+
+Dokumentasjon: https://github.com/Norkart/API-documentation/blob/main/Kartdata/takgeometri.md
+```
+
+Takgeometri API har ikke adressesøk. Assistenten trenger koordinaten eller bygningsnummeret til bygget for å gjøre oppslaget.
+
 ## Når kartet ikke vises
 
 Lim inn denne hvis kartet er blankt eller bare delvis lastet:
@@ -118,6 +143,6 @@ Feilkoder: https://github.com/Norkart/API-documentation/blob/main/Kartdata/READM
 
 ## Verdt å vite
 
-- **Nøkkelen er synlig i nettleseren.** Alle kall med den telles på virksomheten deres. Legg den aldri i koden eller i git, og ikke del den i chatten med assistenten.
+- **Nøkkelen til kartene er synlig i nettleseren.** Alle kall med den telles på virksomheten deres. Legg den aldri i koden eller i git, og ikke del den i chatten med assistenten. Nøkkelen til Takgeometri API skal bare ligge på serveren.
 - **Kildehenvisningen skal vises i kartet.** Promptene ber assistenten legge den inn. Sjekk at den står i kartet før du publiserer. Se [Kildehenvisning](README.md#kildehenvisning).
 - **Hvert kall trekkes fra saldoen deres**, også flisene kartet henter. Følg med på forbruket i Kartdata mens du tester.
