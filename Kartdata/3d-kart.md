@@ -1,6 +1,7 @@
 # 3D-kart API
 
-> **Få tilgang, se forbruk og hent API-nøkkel på [kartdata.norkart.no](https://kartdata.norkart.no).**
+> **Pris og mer om 3D-kart API finner du på [produktsiden på norkart.no](https://www.norkart.no/datatjenester/3d-kart-api).**
+> Tilgang, forbruk og API-nøkkel finner du på [kartdata.norkart.no](https://kartdata.norkart.no).
 
 Terreng, bygg og trær over Norge i 3D, for [CesiumJS](https://cesium.com/platform/cesiumjs/) eller andre 3D-biblioteker som leser formatene under. Flyfoto er ikke med i 3D-kart API. Vil du ha flyfoto som tekstur på terrenget, må du også aktivere tilgang til [Flyfoto API](flyfoto.md) og bruke nøkkelen til det.
 

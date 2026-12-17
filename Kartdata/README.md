@@ -12,13 +12,13 @@ https://kartdata.api.norkart.no
 
 | Tjeneste | Base-URL | Eksempel på inngang | Format | Dokumentasjon |
 | --- | --- | --- | --- | --- |
-| Bakgrunnskart vektor API | `https://kartdata.api.norkart.no/vektor-basiskart/` | `…/vektor-basiskart/standard/style.json` | Kartstil (style.json) med vektorfliser | [bakgrunnskart-vektor.md](bakgrunnskart-vektor.md) |
-| Flyfoto API | `https://kartdata.api.norkart.no/flyfoto/` | `…/flyfoto/ortofoto/style.json` | Kartstil (style.json) med rasterfliser | [flyfoto.md](flyfoto.md) |
-| 3D-kart API: bygg | `https://kartdata.api.norkart.no/3d-kart/3d-tiles/` | `…/3d-kart/3d-tiles/tileserver.fcgi/tileset.json` | 3D Tiles | [3d-kart.md](3d-kart.md) |
-| 3D-kart API: trær | `https://kartdata.api.norkart.no/3d-kart/3d-tiles/` | `…/3d-kart/3d-tiles/tileserver_skog.fcgi/tileset.json` | 3D Tiles | [3d-kart.md](3d-kart.md) |
-| 3D-kart API: terreng | `https://kartdata.api.norkart.no/3d-kart/terreng/` | `…/3d-kart/terreng/layer.json` | Cesium quantized mesh | [3d-kart.md](3d-kart.md) |
+| [Bakgrunnskart vektor API](https://www.norkart.no/datatjenester/vektor-basiskart) | `https://kartdata.api.norkart.no/vektor-basiskart/` | `…/vektor-basiskart/standard/style.json` | Kartstil (style.json) med vektorfliser | [bakgrunnskart-vektor.md](bakgrunnskart-vektor.md) |
+| [Flyfoto API](https://www.norkart.no/datatjenester/api-flyfoto) | `https://kartdata.api.norkart.no/flyfoto/` | `…/flyfoto/ortofoto/style.json` | Kartstil (style.json) med rasterfliser | [flyfoto.md](flyfoto.md) |
+| [3D-kart API: bygg](https://www.norkart.no/datatjenester/3d-kart-api) | `https://kartdata.api.norkart.no/3d-kart/3d-tiles/` | `…/3d-kart/3d-tiles/tileserver.fcgi/tileset.json` | 3D Tiles | [3d-kart.md](3d-kart.md) |
+| [3D-kart API: trær](https://www.norkart.no/datatjenester/3d-kart-api) | `https://kartdata.api.norkart.no/3d-kart/3d-tiles/` | `…/3d-kart/3d-tiles/tileserver_skog.fcgi/tileset.json` | 3D Tiles | [3d-kart.md](3d-kart.md) |
+| [3D-kart API: terreng](https://www.norkart.no/datatjenester/3d-kart-api) | `https://kartdata.api.norkart.no/3d-kart/terreng/` | `…/3d-kart/terreng/layer.json` | Cesium quantized mesh | [3d-kart.md](3d-kart.md) |
 
-Tjenestene svarer bare på `GET`.
+Tjenestenavnet lenker til produktsiden på norkart.no. Tjenestene svarer bare på `GET`.
 
 ## Kom i gang
 
