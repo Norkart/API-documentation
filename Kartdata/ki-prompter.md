@@ -101,28 +101,28 @@ Dokumentasjon: https://github.com/Norkart/API-documentation/blob/main/Kartdata/3
 
 ## Takgeometri API
 
-Takgeometri API er et JSON-API, ikke et kart, og nøkkelen skal ligge på serveren. Har appen ingen server, sier assistenten fra før den skriver kode. Bytt ut `[ADRESSE]` med bygget du vil teste med.
+Takgeometri API er et JSON-API, ikke en karttjeneste, og nøkkelen skal bare ligge i backend. Har appen ingen backend, sier assistenten fra før den skriver kode. Bytt ut `[ADRESSE]` med bygget du vil teste med.
 
 ```text
 Vis takflatene og solinnstrålingen for bygget på [ADRESSE] i appen min, med helning, retning, areal og solinnstråling per år for hver takflate. Bruk Norkart Takgeometri API.
 
-Adresser:
-- Takflaten nærmest et punkt: https://kartdata.api.norkart.no/takgeometri/takflater/punkt/utvidet?x={lengdegrad}&y={breddegrad}
+Endepunkter:
+- Takflaten nærmest en koordinat: https://kartdata.api.norkart.no/takgeometri/takflater/punkt/utvidet?x={lengdegrad}&y={breddegrad}
 - Alle takflatene på et bygg: https://kartdata.api.norkart.no/takgeometri/takflater/bygning/{bygningsnummer}/utvidet
 
 Regler:
-- Kall API-et fra serveren i appen min (backend, API-rute eller serverfunksjon), ikke fra nettleseren. Har appen ingen server, si fra før du skriver kode: en nøkkel i nettleseren kan alle besøkende se og bruke, og hvert kall trekker fra saldoen vår.
+- Kall API-et fra backend (API-rute eller serverless-funksjon), ikke fra klienten i nettleseren. Har appen ingen backend, si fra før du skriver kode: en nøkkel i nettleseren kan alle besøkende se og bruke, og hvert request trekkes fra saldoen vår.
 - Send API-nøkkelen i headeren X-WAAPI-TOKEN, ikke i url-en.
-- Punktoppslaget gir bare den ene takflaten nærmest punktet. Bruk ByggId i svaret til å hente alle takflatene på bygget.
-- Feltet Geometri er GeoJSON som tekst, i WGS84. Bruk JSON.parse før du tegner det.
-- Hvert kall koster penger: lagre svaret for et bygg, og ikke kall API-et mens brukeren skriver eller drar i kartet.
+- Koordinatoppslaget returnerer bare den ene takflaten nærmest koordinaten. Bruk ByggId fra responsen i et nytt request mot bygningsnummer-endepunktet for å hente alle takflatene på bygget.
+- Feltet Geometri er GeoJSON serialisert som string, i WGS84. Deserialiser det med JSON.parse før du rendrer det.
+- Hvert request koster penger: cache responsen per bygg, og ikke send requester mens brukeren skriver eller panorerer i kartet.
 - Les API-nøkkelen fra miljøvariabelen NORKART_TAKGEOMETRI_API_KEY på serveren, uten prefiks som sender den til nettleseren (ikke VITE_ eller NEXT_PUBLIC_). Ikke spør meg om den, og ikke skriv den i koden.
 - Legg til variabelen i env-filen prosjektet bruker (lag .env hvis ingen finnes, og la resten av filen være). Sørg for at filen står i .gitignore, og si hvilken fil jeg skal lime nøkkelen inn i.
 
 Dokumentasjon: https://github.com/Norkart/API-documentation/blob/main/Kartdata/takgeometri.md
 ```
 
-Takgeometri API har ikke adressesøk. Assistenten trenger koordinatene eller bygningsnummeret til bygget for å slå det opp.
+Takgeometri API har ikke adressesøk. Assistenten trenger koordinaten eller bygningsnummeret til bygget for å gjøre oppslaget.
 
 ## Når kartet ikke vises
 

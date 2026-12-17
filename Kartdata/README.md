@@ -19,7 +19,7 @@ https://kartdata.api.norkart.no
 | [3D-kart API: terreng](https://www.norkart.no/datatjenester/3d-kart-api) | `https://kartdata.api.norkart.no/3d-kart/terreng/` | `…/3d-kart/terreng/layer.json` | Cesium quantized mesh | [3d-kart.md](3d-kart.md) |
 | [Takgeometri API](https://www.norkart.no/datatjenester/api-takgeometri) | `https://kartdata.api.norkart.no/takgeometri/` | `…/takgeometri/takflater/bygning/{bygningsnummer}/utvidet` | JSON | [takgeometri.md](takgeometri.md) |
 
-Tjenestenavnet lenker til produktsiden på norkart.no. Tjenestene svarer bare på `GET`.
+Tjenestenavnet lenker til produktsiden på norkart.no. Tjenestene støtter bare `GET`.
 
 ## Kom i gang
 
@@ -43,7 +43,7 @@ Kartene (Bakgrunnskart vektor API, Flyfoto API og 3D-kart API) tar nøkkelen som
 https://kartdata.api.norkart.no/flyfoto/ortofoto/style.json?api_key={DIN_API_NØKKEL}
 ```
 
-Det gjelder ikke bare inngangen (`style.json`, `tileset.json`, `layer.json`). Kartbiblioteket henter selv fliser, sprites, fonter og 3D-filer ut fra lenkene i svaret, og nøkkelen må med på hvert av disse kallene. Kodeeksemplene for hver tjeneste viser hvordan du gjør det i MapLibre GL JS og CesiumJS.
+Det gjelder ikke bare inngangen (`style.json`, `tileset.json`, `layer.json`). Kartbiblioteket henter selv fliser, sprites, fonter og 3D-filer ut fra lenkene i responsen, og nøkkelen må med på hvert av disse requestene. Kodeeksemplene for hver tjeneste viser hvordan du gjør det i MapLibre GL JS og CesiumJS.
 
 - **Bruk query-parameter fra nettleseren, ikke header.** En header gir et CORS-preflight-kall per fil, og på 3D-kart blir preflight-kallet avvist. Fra en server (uten CORS) kan du også sende nøkkelen i headeren `x-waapi-token`.
 - **Send nøkkelen bare til `kartdata.api.norkart.no`.** Enkelte kartstiler henter fonter fra andre verter, og nøkkelen skal ikke følge med dit. Sjekk at URL-en starter med `https://kartdata.api.norkart.no/` før du legger på nøkkelen.
@@ -98,7 +98,7 @@ Et kart henter mange fliser, og det er antallet kall som teller. Dette gjelder a
 | `404` | Adressen finnes ikke, eller stilnavnet har store bokstaver. | Sjekk stien mot tabellen over. Stilnavn skrives med små bokstaver. |
 | `429` | For mange kall. Grensen gjelder per kunde, så alle brukerne av appen deler den. | Vent litt og prøv igjen. |
 
-Alle svar har headeren `X-Correlation-ID`. Ta den med når du kontakter oss om en feil, så finner vi kallet.
+Alle responser har headeren `X-Correlation-ID`. Ta den med når du kontakter oss om en feil, så finner vi requestet i loggene våre.
 
 ## Bruke en KI-kodeassistent
 

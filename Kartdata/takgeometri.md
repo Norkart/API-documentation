@@ -3,59 +3,59 @@
 > **Pris og mer om Takgeometri API finner du på [produktsiden på norkart.no](https://www.norkart.no/datatjenester/api-takgeometri).**
 > Tilgang, forbruk og API-nøkkel finner du på [kartdata.norkart.no](https://kartdata.norkart.no).
 
-Takflatene på bygg i Norge, med helning, retning, lengde, bredde og areal for hver takflate, og solinnstrålingen på hver takflate gjennom året. Du slår opp med bygningsnummer, et punkt, en adresse-ID eller en matrikkel-ID, og får svar i JSON.
+REST-API med takflatene på bygg i Norge: helning, retning, lengde, bredde og areal per takflate, og solinnstrålingen på hver takflate gjennom året. Du gjør oppslag på bygningsnummer, koordinat, adresse-ID eller matrikkel-ID, og får en JSON-respons.
 
-Takgeometri API er et JSON-API, ikke et kart. Kall det fra serveren i appen din, ikke fra nettleseren (se [API-nøkkel](#api-nøkkel)).
+Takgeometri API er et JSON-API, ikke en karttjeneste. Kall det fra backend, ikke fra klienten i nettleseren (se [API-nøkkel](#api-nøkkel)).
 
-Felles informasjon om forbruk og feilkoder står i [Kartdata-oversikten](README.md).
+Felles informasjon om forbruk og statuskoder står i [Kartdata-oversikten](README.md).
 
-## Adresser
+## Endepunkter
 
-Alle kall er `GET` og starter med `https://kartdata.api.norkart.no/takgeometri/takflater/`.
+Base-URL: `https://kartdata.api.norkart.no/takgeometri/takflater/`. Alle endepunktene tar `GET`.
 
-| Slå opp med | Adresse |
+| Oppslag på | Endepunkt |
 | --- | --- |
-| Bygningsnummer | `…/takgeometri/takflater/bygning/{bygningsnummer}/utvidet` |
-| Punkt | `…/takgeometri/takflater/punkt/utvidet?x={lengdegrad}&y={breddegrad}` |
-| Adresse-ID | `…/takgeometri/takflater/adresse/{adresseId}/utvidet` |
-| Matrikkel-ID | `…/takgeometri/takflater/matrikkel/{matrikkelId}/utvidet` |
+| Bygningsnummer | `GET /takgeometri/takflater/bygning/{bygningsnummer}/utvidet` |
+| Koordinat | `GET /takgeometri/takflater/punkt/utvidet?x={lengdegrad}&y={breddegrad}` |
+| Adresse-ID | `GET /takgeometri/takflater/adresse/{adresseId}/utvidet` |
+| Matrikkel-ID | `GET /takgeometri/takflater/matrikkel/{matrikkelId}/utvidet` |
 
-`/utvidet` gir solinnstrålingen sammen med takgeometrien. Uten `/utvidet` på slutten får du bare takgeometrien.
+Endepunktene med `/utvidet` returnerer solinnstrålingen sammen med takgeometrien. Uten `/utvidet` inneholder responsen bare takgeometrien.
 
-- **Bygningsnummer** er bygningsnummeret fra matrikkelen, bare sifre.
-- **Punkt** er lengdegrad (`x`) og breddegrad (`y`) i WGS84, for eksempel `x=10.383&y=63.451`. Svaret er **den ene takflaten som ligger nærmest punktet**, ikke alle takflatene på bygget. Ligger punktet utenfor et bygg, kan det være takflaten på nabobygget. Bruk `ByggId` i svaret til å hente hele taket med bygningsnummeret.
-- **Adresse-ID** er ID-en til en adresse i Norkarts adressesøk, 20 tegn. Adressesøk er ikke med i Takgeometri API.
-- **Matrikkel-ID** er 20 sifre: kommunenummer (4), gårdsnummer (5), bruksnummer (4), festenummer (4) og seksjonsnummer (3), fylt ut med nuller foran. 3005-15/200 skrives `30050001502000000000`. Med `includeSeksjoner=true` får du takflatene for alle seksjonene på eiendommen.
+- **`bygningsnummer`** (path) er bygningsnummeret fra matrikkelen, bare sifre.
+- **`x` og `y`** (query) er lengdegrad og breddegrad i WGS84 (EPSG:4326), for eksempel `x=10.383&y=63.451`. Responsen inneholder **bare den ene takflaten som ligger nærmest koordinaten**, ikke alle takflatene på bygget. Ligger koordinaten utenfor et bygg, kan det være takflaten på nabobygget. Bruk `ByggId` fra responsen i et nytt request mot bygningsnummer-endepunktet for å hente hele taket.
+- **`adresseId`** (path) er ID-en til en adresse i Norkarts adressesøk, 20 tegn. Adressesøk er ikke med i Takgeometri API.
+- **`matrikkelId`** (path) er 20 sifre: kommunenummer (4), gårdsnummer (5), bruksnummer (4), festenummer (4) og seksjonsnummer (3), nullutfylt. 3005-15/200 blir `30050001502000000000`. Med query-parameteren `includeSeksjoner=true` får du takflatene for alle seksjonene på eiendommen.
 
-### Valgfrie parametere
+### Valgfrie query-parametere
 
-Gjelder bygningsnummer, adresse-ID og matrikkel-ID:
+Gjelder endepunktene for bygningsnummer, adresse-ID og matrikkel-ID:
 
-| Parameter | Standard | Gir |
+| Parameter | Default | Effekt |
 | --- | --- | --- |
-| `includeTakfotHoyde` | `false` | Feltet `TakfotHoyde`: høyden fra bakken til takfoten, i meter. |
-| `includeHeightOverGround` | `false` | Feltet `GeometriBakkehoyde`: geometrien med høyde over bakken i stedet for over havet. |
+| `includeTakfotHoyde` | `false` | Legger til feltet `TakfotHoyde`: høyden fra bakken til takfoten, i meter. |
+| `includeHeightOverGround` | `false` | Legger til feltet `GeometriBakkehoyde`: geometrien med z som høyde over bakken i stedet for over havet. |
 
-Begge krever et oppslag i terrengmodellen per takflate, så ta dem bare med når du trenger dem.
+Begge gjør et oppslag i terrengmodellen per takflate og gir lengre responstid. Sett dem bare når du trenger feltene.
 
 ## API-nøkkel
 
-Send nøkkelen i headeren `X-WAAPI-TOKEN`:
+Send nøkkelen i request-headeren `X-WAAPI-TOKEN`:
 
 ```bash
 curl -s -H "X-WAAPI-TOKEN: $NORKART_TAKGEOMETRI_API_KEY" \
   "https://kartdata.api.norkart.no/takgeometri/takflater/punkt/utvidet?x=10.383&y=63.451"
 ```
 
-Kommandoen skal skrive ut en liste med én takflate.
+Responsen skal være et JSON-array med én takflate.
 
-- **Kall API-et fra serveren.** En nøkkel i nettleseren kan alle besøkende se og bruke, og hvert kall trekkes fra saldoen deres. Har appen ingen server, bruk en API-rute eller en serverfunksjon (for eksempel i Next.js, Netlify eller Vercel) som kaller Takgeometri og sender svaret videre.
-- **Bruk headeren, ikke `api_key`.** Query-parameteren `api_key` virker også, men da står nøkkelen i URL-en, og den kan havne i logger.
-- **Hold nøkkelen utenfor koden.** Les den fra en miljøvariabel på serveren, uten prefiks som sender den til nettleseren (ikke `VITE_` eller `NEXT_PUBLIC_`), og legg env-filen i `.gitignore`.
+- **Kall API-et fra backend.** En nøkkel i klientkoden kan alle besøkende lese ut og bruke, og hvert request trekkes fra saldoen deres. Har appen ingen backend, legg kallet i en API-rute eller serverless-funksjon (for eksempel i Next.js, Netlify eller Vercel) som proxyer requestet og returnerer responsen til klienten.
+- **Bruk headeren, ikke `api_key`.** Query-parameteren `api_key` virker også, men da står nøkkelen i URL-en og kan havne i logger.
+- **Hold nøkkelen utenfor kildekoden.** Les den fra en miljøvariabel på serveren, uten et prefiks som eksponerer den for klienten (ikke `VITE_` eller `NEXT_PUBLIC_`), og legg env-filen i `.gitignore`.
 
-## Svar
+## Respons
 
-Svaret er en liste med takflater. Finner API-et ingen takflater, er listen tom (status `200`).
+Responsen er et JSON-array med takflater. Finner API-et ingen takflater, er arrayet tomt og statuskoden `200`.
 
 ```json
 [
@@ -71,91 +71,91 @@ Svaret er en liste med takflater. Finner API-et ingen takflater, er listen tom (
 ]
 ```
 
-Verdiene i eksempelet er bare for å vise formen, og svaret har flere felt enn dette. Alle feltene står i tabellen.
+Verdiene i eksempelet viser bare strukturen, og responsen har flere felt enn dette. Alle feltene står i tabellen.
 
-| Felt | Innhold |
-| --- | --- |
-| `TakflateId` | ID-en til takflaten. |
-| `ByggId` | Bygningsnummeret til bygget takflaten hører til. |
-| `ByggType` | Bygningstypen. |
-| `Objekttype` | Typen takobjekt. Standard er `Takflate_Omriss`. |
-| `Helning` | Takflatens helning, i grader. |
-| `Retning` | Himmelretningen takflaten vender mot, i grader. |
-| `Lengde`, `Bredde` | Takflatens lengde og bredde, i meter. |
-| `Areal2D` | Arealet sett rett ovenfra, i m². |
-| `Areal3D` | Det faktiske arealet av den skrå takflaten, i m². |
-| `Geometri` | Omrisset av takflaten som et GeoJSON-polygon, **som tekst**. Koordinatene er lengdegrad og breddegrad i WGS84, og høyden over havet i meter. |
-| `GeometriBakkehoyde` | Samme omriss, med høyde over bakken. Bare med `includeHeightOverGround=true`. |
-| `TakfotHoyde` | Høyden fra bakken til takfoten, i meter. Bare med `includeTakfotHoyde=true`. |
-| `Solinnstraaling` | Gjennomsnittlig solinnstråling per år, i kWh/m². Strømmen solcellepaneler gir, er typisk 16–22 % av dette. Bare med `/utvidet`. |
-| `Januar` … `Desember` | Gjennomsnittlig solinnstråling per måned, i kWh/m². Bare med `/utvidet`. |
-| `Time_maxprod` | Timen på døgnet med mest solinnstråling (0–24). Bare med `/utvidet`. |
+| Felt | Type | Innhold |
+| --- | --- | --- |
+| `TakflateId` | string | ID-en til takflaten. |
+| `ByggId` | string | Bygningsnummeret til bygget takflaten hører til. |
+| `ByggType` | string | Bygningstypen. |
+| `Objekttype` | string | Typen takobjekt. Default er `Takflate_Omriss`. |
+| `Helning` | number | Takflatens helning, i grader. |
+| `Retning` | number | Himmelretningen takflaten vender mot, i grader. |
+| `Lengde`, `Bredde` | number | Takflatens lengde og bredde, i meter. |
+| `Areal2D` | number | Arealet projisert ned i planet (sett rett ovenfra), i m². |
+| `Areal3D` | number | Det faktiske arealet av den skrå takflaten, i m². |
+| `Geometri` | string | Omrisset av takflaten som GeoJSON-polygon, **serialisert som string**. Koordinatene er lengdegrad og breddegrad i WGS84, og z er høyden over havet i meter. |
+| `GeometriBakkehoyde` | string | Samme omriss, med z som høyde over bakken. Bare med `includeHeightOverGround=true`. |
+| `TakfotHoyde` | number \| null | Høyden fra bakken til takfoten, i meter. Bare med `includeTakfotHoyde=true`. |
+| `Solinnstraaling` | integer | Gjennomsnittlig solinnstråling per år, i kWh/m². Effekten fra solcellepaneler er typisk 16–22 % av dette. Bare med `/utvidet`. |
+| `Januar` … `Desember` | integer | Gjennomsnittlig solinnstråling per måned, i kWh/m². Bare med `/utvidet`. |
+| `Time_maxprod` | integer | Timen på døgnet med mest solinnstråling (0–24). Bare med `/utvidet`. |
 
-`Geometri` er en tekst med GeoJSON i, ikke et GeoJSON-objekt. Bruk `JSON.parse` før du tegner den i et kart.
+`Geometri` er en string med GeoJSON, ikke et GeoJSON-objekt. Deserialiser den med `JSON.parse` før du rendrer den i et kart.
 
 ## Eksempel: Node.js
 
-Eksempelet kjører på serveren, med `fetch` fra Node 18 eller nyere. Det henter takflaten nærmest et punkt, og deretter alle takflatene på bygget som GeoJSON som kan tegnes i et kart.
+Eksempelet kjører på serveren, med `fetch` fra Node 18 eller nyere. Det henter takflaten nærmest en koordinat, og deretter alle takflatene på bygget som en GeoJSON FeatureCollection du kan rendre i et kart.
 
 ```javascript
-const takflater = 'https://kartdata.api.norkart.no/takgeometri/takflater';
+const baseUrl = 'https://kartdata.api.norkart.no/takgeometri/takflater';
 
-// API-nøkkelen fra env-filen på serveren. Den skal ikke til nettleseren.
+// API-nøkkelen fra env-filen på serveren. Den skal ikke eksponeres for klienten.
 const apiKey = process.env.NORKART_TAKGEOMETRI_API_KEY;
 
-async function hent(url) {
-  const svar = await fetch(url, {headers: {'X-WAAPI-TOKEN': apiKey}});
-  if (!svar.ok) {
-    // X-Correlation-ID finner kallet hos oss hvis du må kontakte oss om feilen.
-    throw new Error(`Takgeometri svarte ${svar.status}, X-Correlation-ID ${svar.headers.get('X-Correlation-ID')}`);
+async function get(url) {
+  const response = await fetch(url, {headers: {'X-WAAPI-TOKEN': apiKey}});
+  if (!response.ok) {
+    // Med X-Correlation-ID finner vi requestet i loggene våre hvis du kontakter oss om feilen.
+    throw new Error(`Takgeometri returnerte ${response.status}, X-Correlation-ID ${response.headers.get('X-Correlation-ID')}`);
   }
-  return svar.json();
+  return response.json();
 }
 
-// Takflaten nærmest et punkt (lengdegrad og breddegrad i WGS84), eller undefined.
-export async function takflateVedPunkt(lengdegrad, breddegrad) {
-  const [takflate] = await hent(`${takflater}/punkt/utvidet?x=${lengdegrad}&y=${breddegrad}`);
+// Takflaten nærmest en koordinat (lengdegrad og breddegrad i WGS84), eller undefined.
+export async function takflateVedKoordinat(lengdegrad, breddegrad) {
+  const [takflate] = await get(`${baseUrl}/punkt/utvidet?x=${lengdegrad}&y=${breddegrad}`);
   return takflate;
 }
 
 // Alle takflatene på et bygg, som en GeoJSON FeatureCollection.
 export async function takForBygg(bygningsnummer) {
-  const flater = await hent(`${takflater}/bygning/${encodeURIComponent(bygningsnummer)}/utvidet`);
+  const takflater = await get(`${baseUrl}/bygning/${encodeURIComponent(bygningsnummer)}/utvidet`);
   return {
     type: 'FeatureCollection',
-    features: flater.map(({Geometri, GeometriBakkehoyde, ...egenskaper}) => ({
+    features: takflater.map(({Geometri, GeometriBakkehoyde, ...properties}) => ({
       type: 'Feature',
-      // Geometri er GeoJSON som tekst.
+      // Geometri er GeoJSON serialisert som string.
       geometry: Geometri ? JSON.parse(Geometri) : null,
-      properties: egenskaper,
+      properties,
     })),
   };
 }
 
-// Bruk: finn bygget i et punkt, og hent hele taket.
-const flate = await takflateVedPunkt(10.383, 63.451);
-if (flate) {
-  const tak = await takForBygg(flate.ByggId);
+// Bruk: finn bygget på en koordinat, og hent hele taket.
+const takflate = await takflateVedKoordinat(10.383, 63.451);
+if (takflate) {
+  const tak = await takForBygg(takflate.ByggId);
   const areal = tak.features.reduce((sum, f) => sum + f.properties.Areal3D, 0);
-  console.log(`Bygg ${flate.ByggId}: ${tak.features.length} takflater, ${areal.toFixed(1)} m² tak`);
+  console.log(`Bygg ${takflate.ByggId}: ${tak.features.length} takflater, ${areal.toFixed(1)} m² tak`);
 }
 ```
 
-Vil du vise taket i et kart i nettleseren, la nettleseren kalle din egen server, som kaller Takgeometri. Bakgrunnskartet kan komme fra [Bakgrunnskart vektor API](bakgrunnskart-vektor.md) eller [Flyfoto API](flyfoto.md).
+Skal taket vises i et kart i nettleseren, lar du klienten kalle ditt eget backend-endepunkt, som kaller Takgeometri API. Bakgrunnskartet kan komme fra [Bakgrunnskart vektor API](bakgrunnskart-vektor.md) eller [Flyfoto API](flyfoto.md).
 
 ## Verdt å vite
 
-- **Hvert kall trekkes fra saldoen.** Et kall til Takgeometri koster mer enn en kartflis. Lagre svaret for et bygg i appen din i stedet for å hente det på nytt hver gang noen ser på det, og ikke kall API-et mens brukeren skriver eller drar i kartet. Vent til brukeren har valgt et bygg.
-- **Ett kall per bygg.** Har du bygningsnummeret, slå opp med det direkte. Punktoppslaget gir bare én takflate, så det trengs et kall til for resten av taket.
-- **Grensen for antall kall er lavere enn for kartene.** Får du `429`, vent litt og prøv igjen. Grensen gjelder per kunde, så alle brukerne av appen deler den.
+- **Hvert request trekkes fra saldoen.** Et request mot Takgeometri koster mer enn en kartflis. Cache responsen per bygg i stedet for å hente den på nytt hver gang noen ser på bygget, og ikke send requester mens brukeren skriver eller panorerer i kartet. Vent til brukeren har valgt et bygg (debounce).
+- **Ett request per bygg.** Har du bygningsnummeret, bruk bygningsnummer-endepunktet direkte. Koordinatoppslaget returnerer bare én takflate, så du trenger et request til for resten av taket.
+- **Lavere rate limit enn kartene.** Får du `429`, vent litt og prøv igjen (backoff). Grensen gjelder per kunde, så alle brukerne av appen deler den.
 
 ## Feilsøking
 
-| Status | Betyr | Tiltak |
+| Statuskode | Betyr | Tiltak |
 | --- | --- | --- |
-| `200` med tom liste | Ingen takflater for bygget, adressen eller eiendommen. | Sjekk nummeret. Ikke alle bygg har takflater. |
-| `400` | Nummeret har feil format. | Bygningsnummer er bare sifre. Adresse-ID er 20 tegn. Matrikkel-ID er 20 sifre (se [Adresser](#adresser)). |
-| `401` | Nøkkelen mangler eller er feil. | Send nøkkelen for Takgeometri i headeren `X-WAAPI-TOKEN`. |
-| `404` | Adressen finnes ikke. | Sjekk stien. Den skal starte med `/takgeometri/takflater/`. |
+| `200` med tomt array | Ingen takflater for bygget, adressen eller eiendommen. | Sjekk ID-en. Ikke alle bygg har takflater. |
+| `400` | Path-parameteren har feil format. | Bygningsnummer er bare sifre. Adresse-ID er 20 tegn. Matrikkel-ID er 20 sifre (se [Endepunkter](#endepunkter)). |
+| `401` | Nøkkelen mangler eller er ugyldig. | Send nøkkelen for Takgeometri i headeren `X-WAAPI-TOKEN`. |
+| `404` | Endepunktet finnes ikke. | Sjekk pathen. Den skal starte med `/takgeometri/takflater/`. |
 
-Se også de [felles feilkodene](README.md#feilsøking).
+Se også de [felles statuskodene](README.md#feilsøking).
