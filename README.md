@@ -20,6 +20,7 @@ APIs bought self-service through [Kartdata](https://kartdata.norkart.no), all on
 We provide detailed documentation for the following APIs:
 
 * [API Bakgrunnskart](<API Bakgrunnskart/README.md>)
+* [API Vektor Bakgrunnskart](<API Vektor Bakgrunnskart/README.md>)
 * [API Adresse- og eiendomssøk](<API Adresse- og eiendomssøk/README.md>)
 * [API Eiendomsdata](<API Eiendomsdata/README.md>)
 * [API Datavarehus](<API Datavarehus/README.md>)
