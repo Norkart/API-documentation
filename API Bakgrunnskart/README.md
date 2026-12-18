@@ -8,7 +8,7 @@ Welcome to the documentation for Norkart API Bakgrunnskart. This service collect
 | **Maptiles**  | TMS | Base map using tile service| https://waapi.webatlas.no/maptiles/{tileset}/{z}/{x}/{y}.jpeg?APITOKEN={{API_KEY}}|
 | **WMS-STANDARKART** | WMS | Base map using Web map service| https://waapi.webatlas.no/WMS-STANDARDKART/?APITOKEN={{API_KEY}}|
 | **WMS-VEKTOR-GRAY**  | WMS | Grey tone base map | https://waapi.webatlas.no/WMS-VEKTOR-GRAY/?APITOKEN={{API_KEY}}|
-| **WMS-Orto**  | WMS | Satellitte image base map (ortographic map) | https://waapi.webatlas.no/wms-orto/?APITOKEN={{API_KEY}}|
+| **WMS-Orto**  | WMS | Satellitte image base map (ortographic map) | https://wms-orto.maps.norkart.no/?APITOKEN={{API_KEY}}|
 
 <br/>
 
