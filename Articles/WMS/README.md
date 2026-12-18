@@ -76,7 +76,7 @@ To use WMS in QGIS, paste the url with your Norkart API key at the end of the ur
 > Remember to check the Ignore GetMap/GetTile/GetLegendGraphic checkbox. The map will not be displayed unless this option is ticked!
 
 ### ArcGIS
-To use WMS in ArcGIS, add a new **WMS Server Connection** and enter the base Server URL (without any query parameters), e.g. `https://waapi.webatlas.no/wms-orto/`. Under **Custom request parameters**, add a row with `api_key` as the Parameter and your Norkart API key as the Value, then select **OK** to connect.
+To use WMS in ArcGIS, add a new **WMS Server Connection** and enter the base Server URL (without any query parameters), e.g. `https://wms-orto.maps.norkart.no/`. Under **Custom request parameters**, add a row with `api_key` as the Parameter and your Norkart API key as the Value, then select **OK** to connect.
 
 ![how-to-use-in-arcgis](./images/arcgis_config.png)
 
